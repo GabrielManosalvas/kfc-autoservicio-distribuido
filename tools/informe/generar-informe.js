@@ -9,7 +9,7 @@ const path = require('path');
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, ImageRun, Table, TableRow, TableCell, WidthType,
   ShadingType, AlignmentType, TableOfContents, PageBreak, Footer, PageNumber, LevelFormat, BorderStyle,
-  PageOrientation, SectionType,
+  PageOrientation, SectionType, TabStopType,
 } = require('docx');
 const { consultas } = require('../../backend/src/consultas');
 
@@ -74,42 +74,61 @@ function figura(ruta, pie, anchoMax = 624, altoMax = 640) {
   ];
 }
 
-const borde = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
+// Tablas en tonos naturales: encabezado beige piedra, filas alternas crema y bordes cálidos
+const TABLA_CAB = 'E6DFD3';
+const TABLA_CAB_TEXTO = '3B3631';
+const TABLA_ALTERNA = 'F8F5F0';
+const borde = { style: BorderStyle.SINGLE, size: 4, color: 'D2CABE' };
 const bordes = { top: borde, bottom: borde, left: borde, right: borde };
 function tabla(encabezados, filas, anchos) {
   const total = anchos.reduce((a, c) => a + c, 0);
-  const celda = (contenido, i, cab) => new TableCell({
+  const celda = (contenido, i, cab, alterna) => new TableCell({
     width: { size: anchos[i], type: WidthType.DXA }, borders: bordes,
-    shading: cab ? { type: ShadingType.CLEAR, fill: ROJO, color: 'auto' } : undefined,
+    shading: cab ? { type: ShadingType.CLEAR, fill: TABLA_CAB, color: 'auto' }
+      : alterna ? { type: ShadingType.CLEAR, fill: TABLA_ALTERNA, color: 'auto' } : undefined,
     margins: { top: 60, bottom: 60, left: 100, right: 100 },
     children: [new Paragraph({ children: (Array.isArray(contenido) ? contenido : [contenido]).map((c) => (typeof c === 'string'
-      ? t(c, { size: 19, bold: cab, color: cab ? 'FFFFFF' : undefined }) : c)) })],
+      ? t(c, { size: 19, bold: cab, color: cab ? TABLA_CAB_TEXTO : undefined }) : c)) })],
   });
   return new Table({
     width: { size: total, type: WidthType.DXA }, columnWidths: anchos,
     rows: [
-      new TableRow({ tableHeader: true, children: encabezados.map((e, i) => celda(e, i, true)) }),
-      ...filas.map((f) => new TableRow({ cantSplit: true, children: f.map((c, i) => celda(c, i, false)) })),
+      new TableRow({ tableHeader: true, children: encabezados.map((e, i) => celda(e, i, true, false)) }),
+      ...filas.map((f, r) => new TableRow({ cantSplit: true, children: f.map((c, i) => celda(c, i, false, r % 2 === 1)) })),
     ],
   });
 }
 const espacio = () => new Paragraph({ children: [t('')], spacing: { after: 60 } });
 
 // ---------------------------------------------------------------- portada
+// Carátula con el formato institucional (logos ESPE y carrera, Times New Roman centrado)
+const TNR = 'Times New Roman';
+const tr = (texto, o = {}) => new TextRun({ text: texto, font: TNR, ...o });
+const linea = (texto, o = {}, espacioDespues = 360) => new Paragraph({
+  alignment: AlignmentType.CENTER, spacing: { after: espacioDespues, line: 276 }, children: [tr(texto, { size: 44, ...o })],
+});
+const RECURSOS = path.join(__dirname, 'recursos');
 const portada = [
-  new Paragraph({ spacing: { before: 1400, after: 120 }, alignment: AlignmentType.CENTER, children: [t('UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE', { bold: true, size: 30 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [pendiente('[Departamento / Carrera]')], spacing: { after: 120 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Asignatura: Bases de Datos · Segundo Parcial', { size: 24 })], spacing: { after: 900 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('INFORME TÉCNICO', { bold: true, size: 44, color: ROJO })], spacing: { after: 200 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Sistema distribuido de máquinas de autoservicio de KFC', { bold: true, size: 32 })], spacing: { after: 120 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Cuatro sucursales en tres plataformas: servidor local, Amazon Web Services y Microsoft Azure', { italics: true, size: 24, color: '555555' })], spacing: { after: 1100 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [b('Integrantes:')], spacing: { after: 60 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Gabriel Alexander Manosalvas Clavijo')], spacing: { after: 40 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [pendiente('[Integrante 2]')], spacing: { after: 40 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [pendiente('[Integrante 3]')], spacing: { after: 300 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Docente: '), pendiente('[Nombre del docente]')], spacing: { after: 60 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Repositorio: '), t('https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido (privado)')], spacing: { after: 900 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Sangolquí, diciembre de 2026')] }),
+  new Paragraph({
+    tabStops: [{ type: TabStopType.RIGHT, position: ANCHO }], spacing: { after: 600 },
+    children: [
+      new ImageRun({ type: 'png', data: fs.readFileSync(path.join(RECURSOS, 'logo_espe.png')), transformation: { width: 108, height: 97 } }),
+      tr('\t'),
+      new ImageRun({ type: 'png', data: fs.readFileSync(path.join(RECURSOS, 'logo_carrera.png')), transformation: { width: 96, height: 96 } }),
+    ],
+  }),
+  linea('Universidad de las Fuerzas Armadas – ESPE', { bold: true }),
+  linea('Departamento de Ciencias de la Computación'),
+  linea('Carrera de Ingeniería de Software', { bold: true }),
+  linea('Sistemas Avanzados de Bases de Datos – NRC 36855', { size: 36 }, 480),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 480, line: 276 }, children: [
+    tr('Tema: ', { size: 46, bold: true }), tr('Sistema distribuido de máquinas de autoservicio de KFC', { size: 44, bold: true })] }),
+  linea('Integrantes:', { bold: true }, 160),
+  ...['Bustos Rubén', 'Benalcázar Daniel', 'Guano Víctor'].map((n, i, a) => new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: i === a.length - 1 ? 480 : 60 }, children: [tr(n, { size: 32 })] })),
+  linea('Profesor: Ing. David Ismael Sosa Zúñiga', { bold: true }),
+  linea('Fecha: Quito, 1 de diciembre de 2026', { bold: true }, 240),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [tr('Repositorio: https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido', { size: 22, color: '555555' })] }),
 ];
 
 const indice = [
