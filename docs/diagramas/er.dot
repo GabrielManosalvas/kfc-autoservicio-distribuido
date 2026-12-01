@@ -1,0 +1,148 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.9, bgcolor="white", pad=0.3, fontname="Helvetica"];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.7];
+
+  Sucursal [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>Sucursal</b></font></td></tr>
+    <tr><td align="left">PK  id_sucursal  INT</td></tr>
+    <tr><td align="left">codigo  VARCHAR(10)  UQ</td></tr>
+    <tr><td align="left">nombre  NVARCHAR(100)</td></tr>
+    <tr><td align="left">ubicacion  NVARCHAR(150)</td></tr>
+    <tr><td align="left">ciudad  NVARCHAR(60)</td></tr>
+    <tr><td align="left">servidor  VARCHAR(50)</td></tr>
+    <tr><td align="left">base_datos  VARCHAR(50)</td></tr>
+    <tr><td align="left">ip_servidor  VARCHAR(255)</td></tr>
+    <tr><td align="left">es_local  BIT</td></tr>
+    <tr><td align="left">estado  VARCHAR(15)</td></tr>
+  </table>>];
+
+  Cliente [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>Cliente</b></font></td></tr>
+    <tr><td align="left">PK  id_cliente  INT</td></tr>
+    <tr><td align="left">identificacion  VARCHAR(13)  UQ</td></tr>
+    <tr><td align="left">tipo_identificacion  VARCHAR(20)</td></tr>
+    <tr><td align="left">nombres  NVARCHAR(100)</td></tr>
+    <tr><td align="left">correo  NVARCHAR(100)</td></tr>
+    <tr><td align="left">telefono  VARCHAR(15)</td></tr>
+    <tr><td align="left">fecha_registro  DATETIME2</td></tr>
+  </table>>];
+
+  Pedido [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#1B1B1B"><font color="white"><b>Pedido</b></font></td></tr>
+    <tr><td align="left">PK  id_pedido  INT</td></tr>
+    <tr><td align="left">numero_pedido  VARCHAR(20)  UQ</td></tr>
+    <tr><td align="left">FK  id_sucursal  INT</td></tr>
+    <tr><td align="left">FK  id_cliente  INT</td></tr>
+    <tr><td align="left">fecha  DATETIME2</td></tr>
+    <tr><td align="left">tipo_consumo  VARCHAR(10)</td></tr>
+    <tr><td align="left">subtotal  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">iva  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">total  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">estado  VARCHAR(15)</td></tr>
+  </table>>];
+
+  DetallePedido [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#1B1B1B"><font color="white"><b>DetallePedido</b></font></td></tr>
+    <tr><td align="left">PK  id_detalle  INT</td></tr>
+    <tr><td align="left">FK  id_pedido  INT</td></tr>
+    <tr><td align="left">tipo_item  VARCHAR(10)</td></tr>
+    <tr><td align="left">FK  id_combo  INT  NULL</td></tr>
+    <tr><td align="left">FK  id_producto  INT  NULL</td></tr>
+    <tr><td align="left">cantidad  INT</td></tr>
+    <tr><td align="left">precio_unitario  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">subtotal  (calculada)</td></tr>
+  </table>>];
+
+  Pago [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#1B1B1B"><font color="white"><b>Pago</b></font></td></tr>
+    <tr><td align="left">PK  id_pago  INT</td></tr>
+    <tr><td align="left">FK  id_pedido  INT</td></tr>
+    <tr><td align="left">FK  id_forma_pago  INT</td></tr>
+    <tr><td align="left">monto  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">referencia  NVARCHAR(50)</td></tr>
+    <tr><td align="left">fecha  DATETIME2</td></tr>
+    <tr><td align="left">estado  VARCHAR(15)</td></tr>
+  </table>>];
+
+  FormaPago [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>FormaPago</b></font></td></tr>
+    <tr><td align="left">PK  id_forma_pago  INT</td></tr>
+    <tr><td align="left">nombre  NVARCHAR(50)  UQ</td></tr>
+    <tr><td align="left">requiere_referencia  BIT</td></tr>
+    <tr><td align="left">paga_en_caja  BIT</td></tr>
+    <tr><td align="left">activo  BIT</td></tr>
+  </table>>];
+
+  Combo [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>Combo</b></font></td></tr>
+    <tr><td align="left">PK  id_combo  INT</td></tr>
+    <tr><td align="left">codigo  VARCHAR(10)  UQ</td></tr>
+    <tr><td align="left">nombre  NVARCHAR(80)</td></tr>
+    <tr><td align="left">descripcion  NVARCHAR(200)</td></tr>
+    <tr><td align="left">precio  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">activo  BIT</td></tr>
+  </table>>];
+
+  ComboProducto [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#6B6B6B"><font color="white"><b>ComboProducto</b></font></td></tr>
+    <tr><td align="left">PK FK  id_combo  INT</td></tr>
+    <tr><td align="left">PK FK  id_producto  INT</td></tr>
+    <tr><td align="left">cantidad  TINYINT</td></tr>
+  </table>>];
+
+  Producto [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>Producto</b></font></td></tr>
+    <tr><td align="left">PK  id_producto  INT</td></tr>
+    <tr><td align="left">codigo  VARCHAR(10)  UQ</td></tr>
+    <tr><td align="left">FK  id_categoria  INT</td></tr>
+    <tr><td align="left">nombre  NVARCHAR(80)</td></tr>
+    <tr><td align="left">descripcion  NVARCHAR(200)</td></tr>
+    <tr><td align="left">precio  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">stock  INT</td></tr>
+    <tr><td align="left">es_adicional  BIT</td></tr>
+    <tr><td align="left">activo  BIT</td></tr>
+  </table>>];
+
+  Categoria [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#C8102E"><font color="white"><b>Categoria</b></font></td></tr>
+    <tr><td align="left">PK  id_categoria  INT</td></tr>
+    <tr><td align="left">nombre  NVARCHAR(50)  UQ</td></tr>
+    <tr><td align="left">descripcion  NVARCHAR(150)</td></tr>
+    <tr><td align="left">orden  TINYINT</td></tr>
+  </table>>];
+
+  AuditoriaPrecio [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#999999">
+    <tr><td bgcolor="#6B6B6B"><font color="white"><b>AuditoriaPrecio</b></font></td></tr>
+    <tr><td align="left">PK  id_auditoria  INT</td></tr>
+    <tr><td align="left">tabla  VARCHAR(20)</td></tr>
+    <tr><td align="left">codigo  VARCHAR(10)</td></tr>
+    <tr><td align="left">precio_anterior  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">precio_nuevo  DECIMAL(10,2)</td></tr>
+    <tr><td align="left">usuario / equipo / fecha</td></tr>
+  </table>>];
+
+  Sucursal      -> Pedido        [taillabel="1", headlabel="N", xlabel="registra"];
+  Cliente       -> Pedido        [taillabel="1", headlabel="N", xlabel="realiza"];
+  Pedido        -> DetallePedido [taillabel="1", headlabel="N", xlabel="contiene"];
+  Pedido        -> Pago          [taillabel="1", headlabel="N", xlabel="se paga con"];
+  FormaPago     -> Pago          [taillabel="1", headlabel="N", xlabel="tipo"];
+  Combo         -> DetallePedido [taillabel="1", headlabel="N", xlabel="vendido en"];
+  Producto      -> DetallePedido [taillabel="1", headlabel="N", xlabel="adicional en"];
+  Combo         -> ComboProducto [taillabel="1", headlabel="N", xlabel="incluye"];
+  Producto      -> ComboProducto [taillabel="1", headlabel="N", xlabel="forma parte"];
+  Categoria     -> Producto      [taillabel="1", headlabel="N", xlabel="agrupa"];
+  Combo         -> AuditoriaPrecio [style=dashed, xlabel="trigger", arrowhead=open];
+  Producto      -> AuditoriaPrecio [style=dashed, xlabel="trigger", arrowhead=open];
+}

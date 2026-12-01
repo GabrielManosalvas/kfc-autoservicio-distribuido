@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KFC Autoservicio · Ordena aquí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/kiosko.css">
+</head>
+<body>
+
+  <!-- Cabecera fija -->
+  <header class="cab">
+    <button class="marca" id="ir-inicio" aria-label="Ir al inicio">KFC</button>
+    <nav class="cab-nav">
+      <button class="cab-link" data-ir="inicio">Inicio</button>
+      <button class="cab-link" data-ir="menu">Ordenar</button>
+      <a class="cab-link" href="panel.html">Sucursales</a>
+    </nav>
+    <div class="cab-sucursal">
+      <span class="punto" id="punto-bd"></span>
+      <span><small>Recoge en</small><b id="nombre-sucursal">Conectando…</b></span>
+    </div>
+    <button class="balde" id="abrir-carrito" aria-label="Ver pedido">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9h26l-3.2 25.5a3 3 0 0 1-3 2.5H13.2a3 3 0 0 1-3-2.5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M5 9h30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span id="contador">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section id="v-inicio" class="vista">
+      <div class="carrusel" id="carrusel">
+        <div class="slide s-rojo">
+          <div class="slide-txt">
+            <p class="tag">Para compartir</p>
+            <h2 class="titulo-xl">Mega Balde<br>8 presas</h2>
+            <p class="slide-precio" id="precio-C007">$21.99</p>
+            <button class="btn-pill" data-promo="C007">Ordena aquí</button>
+          </div>
+          <div class="slide-arte" aria-hidden="true"><span class="arte-foto" data-foto="C007"></span></div>
+        </div>
+        <div class="slide s-negro">
+          <div class="slide-txt">
+            <p class="tag">Favorito</p>
+            <h2 class="titulo-xl">Combo<br>Twister</h2>
+            <p class="slide-precio" id="precio-C004">$6.25</p>
+            <button class="btn-pill" data-promo="C004">Ordena aquí</button>
+          </div>
+          <div class="slide-arte" aria-hidden="true"><span class="arte-foto" data-foto="C004"></span></div>
+        </div>
+        <div class="slide s-crema">
+          <div class="slide-txt">
+            <p class="tag">Para los peques</p>
+            <h2 class="titulo-xl">Combo<br>Kids</h2>
+            <p class="slide-precio" id="precio-C008">$4.99</p>
+            <button class="btn-pill" data-promo="C008">Ordena aquí</button>
+          </div>
+          <div class="slide-arte" aria-hidden="true"><span class="arte-foto" data-foto="C008"></span></div>
+        </div>
+      </div>
+      <div class="carrusel-ctrl">
+        <button class="flecha" id="prev" aria-label="Anterior">‹</button>
+        <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i></div>
+        <button class="flecha" id="next" aria-label="Siguiente">›</button>
+      </div>
+
+      <div class="como">
+        <h1 class="titulo-l">¿Cómo quieres ordenar hoy?</h1>
+        <div class="como-btns">
+          <button class="btn-rojo-xl" data-consumo="LOCAL">Para servirse</button>
+          <button class="btn-rojo-xl" data-consumo="LLEVAR">Para llevar</button>
+        </div>
+      </div>
+
+      <div class="promos">
+        <button class="promo p-crema" data-cat="COMBOS">
+          <span class="promo-ico" data-foto="C002"></span>
+          <span><b class="titulo-m">Combos</b><small>Presas, papas y bebida</small></span>
+        </button>
+        <button class="promo p-rojo" data-cat="2">
+          <span class="promo-ico" data-foto="P013"></span>
+          <span><b class="titulo-m">Hamburguesas y Twisters</b><small>Hechos al momento</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MENÚ ================= -->
+    <section id="v-menu" class="vista oculto">
+      <div class="subbarra">
+        <div class="modo">
+          <button class="modo-btn" data-consumo="LOCAL">Para servirse</button>
+          <button class="modo-btn" data-consumo="LLEVAR">Para llevar</button>
+        </div>
+        <div class="sub-suc"><small>Sucursal</small><b id="sub-sucursal">—</b></div>
+      </div>
+      <div class="migas"><button data-ir="inicio">Inicio</button> › <span>Menú</span> › <span id="miga-cat">Combos</span></div>
+      <div class="menu-cuerpo">
+        <nav class="lateral" id="categorias"></nav>
+        <div class="catalogo">
+          <h1 class="titulo-rojo" id="titulo-cat">Combos</h1>
+          <div class="grilla" id="grilla"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGO ================= -->
+    <section id="v-pago" class="vista oculto">
+      <div class="migas"><button data-ir="menu">‹ Seguir comprando</button></div>
+      <h1 class="titulo-rojo">Finaliza tu pedido</h1>
+      <div class="pago-cuerpo">
+        <div class="pago-col">
+          <h2 class="titulo-m">Datos para tu comprobante</h2>
+          <div class="segmento">
+            <button class="seg activo" data-fact="CF">Consumidor final</button>
+            <button class="seg" data-fact="DATOS">Factura con datos</button>
+          </div>
+          <form id="form-cliente" class="form-cliente oculto" autocomplete="off">
+            <label>Cédula o RUC<input id="cli-id" inputmode="numeric" maxlength="13" placeholder="0912345678"><small class="ayuda" id="ayuda-id"></small></label>
+            <label>Nombres completos<input id="cli-nombres" maxlength="100" placeholder="Nombre y apellido"></label>
+            <label>Correo electrónico<input id="cli-correo" type="email" maxlength="100" placeholder="correo@ejemplo.com"></label>
+            <label>Teléfono<input id="cli-telefono" inputmode="tel" maxlength="10" placeholder="0991234567"></label>
+          </form>
+          <h2 class="titulo-m">Forma de pago</h2>
+          <div class="formas" id="formas"></div>
+        </div>
+        <div class="pago-col resumen">
+          <h2 class="titulo-m">Tu pedido · <span id="res-consumo"></span></h2>
+          <div id="res-lineas"></div>
+          <div class="totales">
+            <div><span>Subtotal (sin IVA)</span><span id="res-subtotal">$0.00</span></div>
+            <div><span>IVA 15 %</span><span id="res-iva">$0.00</span></div>
+            <div class="total"><span>Total</span><span id="res-total">$0.00</span></div>
+          </div>
+          <button class="btn-rojo-xl ancho" id="btn-pagar" disabled>Pagar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONFIRMACIÓN ================= -->
+    <section id="v-fin" class="vista oculto">
+      <div class="fin">
+        <div class="fin-check" id="fin-check" data-ico="check"></div>
+        <h1 class="titulo-l" id="fin-titulo">¡Gracias por tu compra!</h1>
+        <p id="fin-msg"></p>
+        <div class="fin-num"><small>Tu número de pedido</small><strong id="fin-numero">—</strong></div>
+        <div class="ticket" id="ticket"></div>
+        <div class="fin-acc">
+          <button class="btn-borde" id="btn-imprimir">Imprimir ticket</button>
+          <button class="btn-rojo" id="btn-nuevo">Nuevo pedido</button>
+        </div>
+        <small class="fin-auto" id="fin-auto"></small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-marca">KFC</div>
+    <div class="pie-col"><b>Ordena</b><button data-ir="menu">Menú</button><button data-ir="inicio">Cómo ordenar</button></div>
+    <div class="pie-col"><b>Red de sucursales</b><a href="panel.html">Estado de las sucursales</a><a href="panel.html">Consultas distribuidas</a></div>
+    <p class="pie-legal">Proyecto académico de Bases de Datos: sistema distribuido de autoservicio. No es el sitio oficial de KFC. Precios con IVA incluido.</p>
+  </footer>
+
+  <!-- Producto (ventana) -->
+  <div class="capa oculto" id="modal">
+    <div class="modal">
+      <div class="modal-cab"><h2 class="titulo-m" id="m-titulo"></h2><button class="cerrar" id="m-cerrar" aria-label="Cerrar" data-ico="cerrar"></button></div>
+      <div class="modal-cuerpo">
+        <div class="modal-img" id="m-img"></div>
+        <div class="modal-info">
+          <h3 class="titulo-l" id="m-nombre"></h3>
+          <p class="m-precio" id="m-precio"></p>
+          <p class="m-desc" id="m-desc"></p>
+          <ul class="m-contenido" id="m-contenido"></ul>
+          <div id="m-opciones"></div>
+        </div>
+      </div>
+      <div class="modal-pie">
+        <div class="contador"><button id="m-menos" aria-label="Menos">−</button><span id="m-cant">1</span><button id="m-mas" aria-label="Más">+</button></div>
+        <button class="btn-rojo" id="m-agregar">Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrito (panel lateral) -->
+  <div class="capa oculto" id="capa-carrito"></div>
+  <aside class="carrito" id="carrito" aria-hidden="true">
+    <div class="carrito-cab"><h2 class="titulo-m">Tu pedido</h2><button class="cerrar" id="cerrar-carrito" aria-label="Cerrar" data-ico="cerrar"></button></div>
+    <div class="carrito-lineas" id="carrito-lineas"></div>
+    <div class="carrito-vacio" id="carrito-vacio"><span data-ico="balde"></span><p>Tu balde está vacío</p></div>
+    <div class="carrito-pie">
+      <div class="fila-total"><span>Total</span><b id="carrito-total">$0.00</b></div>
+      <button class="btn-rojo ancho" id="btn-continuar" disabled>Continuar</button>
+    </div>
+  </aside>
+
+  <!-- Procesando pago -->
+  <div class="capa oculto" id="procesando">
+    <div class="modal chico centrado">
+      <div id="proc-visual"></div>
+      <h2 class="titulo-m" id="proc-titulo">Procesando…</h2>
+      <p id="proc-texto"></p>
+      <div class="cargando"></div>
+    </div>
+  </div>
+
+  <script src="js/iconos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/kiosko.js"></script>
+</body>
+</html>

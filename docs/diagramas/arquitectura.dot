@@ -1,0 +1,38 @@
+digraph Arquitectura {
+  graph [rankdir=LR, bgcolor="white", pad=0.5, nodesep=0.7, ranksep=1.3, fontname="Helvetica", newrank=true,
+         label=<<b>Sistema distribuido KFC · 4 sucursales en 3 plataformas</b>>, labelloc=t, fontsize=20];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="white", color="#555555", margin="0.18,0.1"];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  subgraph cluster_local {
+    label=<<b>RED LOCAL · SUCURSAL NORTE</b><br/><font point-size="11">Mall del Sol · Mac con Docker (kfc-norte) · detrás de NAT</font>>;
+    style="rounded,filled"; fillcolor="#FBE9E7"; color="#C8102E"; fontsize=14;
+    fn [label="Frontend\nautoservicio + panel\nHTML · CSS · JS"];
+    bn [label="Backend\nNode.js + Express\n:3000", fillcolor="#FFF7F5"];
+    sn [label="SQL Server 2022\nKFC_SucursalNorte\n\nLinked Servers:\nCENTRO · SUR · OESTE", shape=cylinder, fillcolor="#C8102E", fontcolor="white"];
+    fn -> bn [label="HTTP/JSON"];
+    bn -> sn [label="TDS\nkfc_app"];
+  }
+
+  subgraph cluster_aws {
+    label=<<b>AMAZON WEB SERVICES</b><br/><font point-size="11">us-east-2 · grupo de seguridad kfc-sql-sg (TCP 1433)</font>>;
+    style="rounded,filled"; fillcolor="#FFF3E0"; color="#FF9900"; fontsize=14;
+    ss [label="SUCURSAL SUR\nMall del Sur\n\nAmazon RDS\nSQL Server Express\nKFC_SucursalSur\n\nLinked: CENTRO · OESTE", shape=cylinder, fillcolor="#FF9900"];
+  }
+
+  subgraph cluster_azure {
+    label=<<b>MICROSOFT AZURE</b><br/><font point-size="11">France Central · Azure SQL Database (oferta gratuita)<br/>firewall por IP</font>>;
+    style="rounded,filled"; fillcolor="#E3F2FD"; color="#0078D4"; fontsize=14;
+    sc [label="SUCURSAL CENTRO\nMalecón 2000\n\nKFC_SucursalCentro\n(solo destino)", shape=cylinder, fillcolor="#0078D4", fontcolor="white"];
+    so [label="SUCURSAL OESTE\nRiocentro Ceibos\n\nKFC_SucursalOeste\n(solo destino)", shape=cylinder, fillcolor="#0078D4", fontcolor="white"];
+  }
+
+  // Linked Servers (MSOLEDBSQL, login remoto kfc_link)
+  sn -> ss [color="#C8102E", penwidth=2.4, xlabel="Linked Server "];
+  sn -> sc [color="#C8102E", penwidth=2.4];
+  sn -> so [color="#C8102E", penwidth=2.4];
+  ss -> sc [color="#C8102E", penwidth=1.8];
+  ss -> so [color="#C8102E", penwidth=1.8];
+  ss -> sn [color="#9E9E9E", style=dashed, constraint=false, fontcolor="#757575", label="no alcanzable (NAT)\nse omite"];
+
+}

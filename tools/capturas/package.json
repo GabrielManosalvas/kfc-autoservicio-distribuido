@@ -1,0 +1,11 @@
+{
+  "name": "kfc-capturas",
+  "private": true,
+  "description": "Genera las capturas del informe con Playwright",
+  "scripts": {
+    "capturar": "node capturas.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1607pt" height="541pt" viewBox="0.00 0.00 1606.52 541.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 505)">
+<title>Arquitectura</title>
+<polygon fill="white" stroke="none" points="-36,36 -36,-505 1570.52,-505 1570.52,36 -36,36"></polygon>
+<text text-anchor="start" x="497.18" y="-448" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00">Sistema distribuido KFC · 4 sucursales en 3 plataformas</text>
+<g id="clust1" class="cluster">
+<title>cluster_local</title>
+<path fill="#fbe9e7" stroke="#c8102e" d="M20,-67C20,-67 716.47,-67 716.47,-67 722.47,-67 728.47,-73 728.47,-79 728.47,-79 728.47,-222 728.47,-222 728.47,-228 722.47,-234 716.47,-234 716.47,-234 20,-234 20,-234 14,-234 8,-228 8,-222 8,-222 8,-79 8,-79 8,-73 14,-67 20,-67"></path>
+<text text-anchor="start" x="254.29" y="-218.4" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">RED LOCAL · SUCURSAL NORTE</text>
+<text text-anchor="start" x="225.8" y="-207.1" font-family="Helvetica,sans-Serif" font-size="11.00">Mall del Sol · Mac con Docker (kfc-norte) · detrás de NAT</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_aws</title>
+<path fill="#fff3e0" stroke="#ff9900" d="M908.62,-202C908.62,-202 1163.25,-202 1163.25,-202 1169.25,-202 1175.25,-208 1175.25,-214 1175.25,-214 1175.25,-417 1175.25,-417 1175.25,-423 1169.25,-429 1163.25,-429 1163.25,-429 908.62,-429 908.62,-429 902.62,-429 896.62,-423 896.62,-417 896.62,-417 896.62,-214 896.62,-214 896.62,-208 902.62,-202 908.62,-202"></path>
+<text text-anchor="start" x="949.6" y="-413.4" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">AMAZON WEB SERVICES</text>
+<text text-anchor="start" x="904.49" y="-402.1" font-family="Helvetica,sans-Serif" font-size="11.00">us-east-2 · grupo de seguridad kfc-sql-sg (TCP 1433)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_azure</title>
+<path fill="#e3f2fd" stroke="#0078d4" d="M1264.25,-8C1264.25,-8 1522.52,-8 1522.52,-8 1528.52,-8 1534.52,-14 1534.52,-20 1534.52,-20 1534.52,-342 1534.52,-342 1534.52,-348 1528.52,-354 1522.52,-354 1522.52,-354 1264.25,-354 1264.25,-354 1258.25,-354 1252.25,-348 1252.25,-342 1252.25,-342 1252.25,-20 1252.25,-20 1252.25,-14 1258.25,-8 1264.25,-8"></path>
+<text text-anchor="start" x="1325.33" y="-338.4" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">MICROSOFT AZURE</text>
+<text text-anchor="start" x="1259.79" y="-327.1" font-family="Helvetica,sans-Serif" font-size="11.00">France Central · Azure SQL Database (oferta gratuita)</text>
+<text text-anchor="start" x="1360.07" y="-316.1" font-family="Helvetica,sans-Serif" font-size="11.00">firewall por IP</text>
+</g>
+<!-- fn -->
+<g id="node1" class="node">
+<title>fn</title>
+<path fill="white" stroke="#555555" d="M136.99,-162.8C136.99,-162.8 28,-162.8 28,-162.8 22,-162.8 16,-156.8 16,-150.8 16,-150.8 16,-117.2 16,-117.2 16,-111.2 22,-105.2 28,-105.2 28,-105.2 136.99,-105.2 136.99,-105.2 142.99,-105.2 148.99,-111.2 148.99,-117.2 148.99,-117.2 148.99,-150.8 148.99,-150.8 148.99,-156.8 142.99,-162.8 136.99,-162.8"></path>
+<text text-anchor="middle" x="82.49" y="-144.8" font-family="Helvetica,sans-Serif" font-size="12.00">Frontend</text>
+<text text-anchor="middle" x="82.49" y="-130.4" font-family="Helvetica,sans-Serif" font-size="12.00">autoservicio + panel</text>
+<text text-anchor="middle" x="82.49" y="-116" font-family="Helvetica,sans-Serif" font-size="12.00">HTML · CSS · JS</text>
+</g>
+<!-- bn -->
+<g id="node2" class="node">
+<title>bn</title>
+<path fill="#fff7f5" stroke="#555555" d="M410.18,-162.8C410.18,-162.8 310.55,-162.8 310.55,-162.8 304.55,-162.8 298.55,-156.8 298.55,-150.8 298.55,-150.8 298.55,-117.2 298.55,-117.2 298.55,-111.2 304.55,-105.2 310.55,-105.2 310.55,-105.2 410.18,-105.2 410.18,-105.2 416.18,-105.2 422.18,-111.2 422.18,-117.2 422.18,-117.2 422.18,-150.8 422.18,-150.8 422.18,-156.8 416.18,-162.8 410.18,-162.8"></path>
+<text text-anchor="middle" x="360.36" y="-144.8" font-family="Helvetica,sans-Serif" font-size="12.00">Backend</text>
+<text text-anchor="middle" x="360.36" y="-130.4" font-family="Helvetica,sans-Serif" font-size="12.00">Node.js + Express</text>
+<text text-anchor="middle" x="360.36" y="-116" font-family="Helvetica,sans-Serif" font-size="12.00">:3000</text>
+</g>
+<!-- fn&#45;&gt;bn -->
+<g id="edge1" class="edge">
+<title>fn-&gt;bn</title>
+<path fill="none" stroke="#444444" d="M149.22,-134C190.68,-134 244.26,-134 286.94,-134"></path>
+<polygon fill="#444444" stroke="#444444" points="286.87,-137.5 296.87,-134 286.87,-130.5 286.87,-137.5"></polygon>
+<text text-anchor="middle" x="223.77" y="-137" font-family="Helvetica,sans-Serif" font-size="10.00">HTTP/JSON</text>
+</g>
+<!-- sn -->
+<g id="node3" class="node">
+<title>sn</title>
+<path fill="#c8102e" stroke="#555555" d="M720.47,-182.38C720.47,-188.31 682.54,-193.12 635.84,-193.12 589.14,-193.12 551.2,-188.31 551.2,-182.38 551.2,-182.38 551.2,-85.62 551.2,-85.62 551.2,-79.69 589.14,-74.88 635.84,-74.88 682.54,-74.88 720.47,-79.69 720.47,-85.62 720.47,-85.62 720.47,-182.38 720.47,-182.38"></path>
+<path fill="none" stroke="#555555" d="M720.47,-182.38C720.47,-176.44 682.54,-171.62 635.84,-171.62 589.14,-171.62 551.2,-176.44 551.2,-182.38"></path>
+<text text-anchor="middle" x="635.84" y="-159" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">SQL Server 2022</text>
+<text text-anchor="middle" x="635.84" y="-144.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">KFC_SucursalNorte</text>
+<text text-anchor="middle" x="635.84" y="-116.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">Linked Servers:</text>
+<text text-anchor="middle" x="635.84" y="-101.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">CENTRO · SUR · OESTE</text>
+</g>
+<!-- bn&#45;&gt;sn -->
+<g id="edge2" class="edge">
+<title>bn-&gt;sn</title>
+<path fill="none" stroke="#444444" d="M422.39,-134C456.85,-134 500.68,-134 539.56,-134"></path>
+<polygon fill="#444444" stroke="#444444" points="539.4,-137.5 549.4,-134 539.4,-130.5 539.4,-137.5"></polygon>
+<text text-anchor="middle" x="486.69" y="-149" font-family="Helvetica,sans-Serif" font-size="10.00">TDS</text>
+<text text-anchor="middle" x="486.69" y="-137" font-family="Helvetica,sans-Serif" font-size="10.00">kfc_app</text>
+</g>
+<!-- ss -->
+<g id="node4" class="node">
+<title>ss</title>
+<path fill="#ff9900" stroke="#555555" d="M1122.25,-371.45C1122.25,-380.33 1083.56,-387.55 1035.94,-387.55 988.31,-387.55 949.62,-380.33 949.62,-371.45 949.62,-371.45 949.62,-226.55 949.62,-226.55 949.62,-217.67 988.31,-210.45 1035.94,-210.45 1083.56,-210.45 1122.25,-217.67 1122.25,-226.55 1122.25,-226.55 1122.25,-371.45 1122.25,-371.45"></path>
+<path fill="none" stroke="#555555" d="M1122.25,-371.45C1122.25,-362.57 1083.56,-355.35 1035.94,-355.35 988.31,-355.35 949.62,-362.57 949.62,-371.45"></path>
+<text text-anchor="middle" x="1035.94" y="-345.4" font-family="Helvetica,sans-Serif" font-size="12.00">SUCURSAL SUR</text>
+<text text-anchor="middle" x="1035.94" y="-331" font-family="Helvetica,sans-Serif" font-size="12.00">Mall del Sur</text>
+<text text-anchor="middle" x="1035.94" y="-302.6" font-family="Helvetica,sans-Serif" font-size="12.00">Amazon RDS</text>
+<text text-anchor="middle" x="1035.94" y="-288.2" font-family="Helvetica,sans-Serif" font-size="12.00">SQL Server Express</text>
+<text text-anchor="middle" x="1035.94" y="-273.8" font-family="Helvetica,sans-Serif" font-size="12.00">KFC_SucursalSur</text>
+<text text-anchor="middle" x="1035.94" y="-245.4" font-family="Helvetica,sans-Serif" font-size="12.00">Linked: CENTRO · OESTE</text>
+</g>
+<!-- sn&#45;&gt;ss -->
+<g id="edge3" class="edge">
+<title>sn-&gt;ss</title>
+<path fill="none" stroke="#c8102e" stroke-width="2.4" d="M720.78,-168.79C783.89,-194.95 870.53,-230.86 936.84,-258.34"></path>
+<polygon fill="#c8102e" stroke="#c8102e" stroke-width="2.4" points="935.46,-261.56 946.04,-262.15 938.14,-255.09 935.46,-261.56"></polygon>
+<text text-anchor="middle" x="802.91" y="-207.2" font-family="Helvetica,sans-Serif" font-size="10.00">Linked Server </text>
+</g>
+<!-- sc -->
+<g id="node5" class="node">
+<title>sc</title>
+<path fill="#0078d4" stroke="#555555" d="M1465.52,-291.38C1465.52,-297.31 1432.96,-302.12 1392.88,-302.12 1352.81,-302.12 1320.25,-297.31 1320.25,-291.38 1320.25,-291.38 1320.25,-194.62 1320.25,-194.62 1320.25,-188.69 1352.81,-183.88 1392.88,-183.88 1432.96,-183.88 1465.52,-188.69 1465.52,-194.62 1465.52,-194.62 1465.52,-291.38 1465.52,-291.38"></path>
+<path fill="none" stroke="#555555" d="M1465.52,-291.38C1465.52,-285.44 1432.96,-280.62 1392.88,-280.62 1352.81,-280.62 1320.25,-285.44 1320.25,-291.38"></path>
+<text text-anchor="middle" x="1392.88" y="-268" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">SUCURSAL CENTRO</text>
+<text text-anchor="middle" x="1392.88" y="-253.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">Malecón 2000</text>
+<text text-anchor="middle" x="1392.88" y="-225.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">KFC_SucursalCentro</text>
+<text text-anchor="middle" x="1392.88" y="-210.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">(solo destino)</text>
+</g>
+<!-- sn&#45;&gt;sc -->
+<g id="edge4" class="edge">
+<title>sn-&gt;sc</title>
+<path fill="none" stroke="#c8102e" stroke-width="2.4" d="M720.79,-139.17C827.14,-146.54 1015.75,-162.33 1175.25,-190 1219.12,-197.61 1267.29,-209.08 1307.05,-219.4"></path>
+<polygon fill="#c8102e" stroke="#c8102e" stroke-width="2.4" points="1306.12,-222.78 1316.68,-221.93 1307.89,-216.01 1306.12,-222.78"></polygon>
+</g>
+<!-- so -->
+<g id="node6" class="node">
+<title>so</title>
+<path fill="#0078d4" stroke="#555555" d="M1460.53,-123.38C1460.53,-129.31 1430.21,-134.12 1392.88,-134.12 1355.56,-134.12 1325.24,-129.31 1325.24,-123.38 1325.24,-123.38 1325.24,-26.62 1325.24,-26.62 1325.24,-20.69 1355.56,-15.88 1392.88,-15.88 1430.21,-15.88 1460.53,-20.69 1460.53,-26.62 1460.53,-26.62 1460.53,-123.38 1460.53,-123.38"></path>
+<path fill="none" stroke="#555555" d="M1460.53,-123.38C1460.53,-117.44 1430.21,-112.62 1392.88,-112.62 1355.56,-112.62 1325.24,-117.44 1325.24,-123.38"></path>
+<text text-anchor="middle" x="1392.88" y="-100" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">SUCURSAL OESTE</text>
+<text text-anchor="middle" x="1392.88" y="-85.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">Riocentro Ceibos</text>
+<text text-anchor="middle" x="1392.88" y="-57.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">KFC_SucursalOeste</text>
+<text text-anchor="middle" x="1392.88" y="-42.8" font-family="Helvetica,sans-Serif" font-size="12.00" fill="white">(solo destino)</text>
+</g>
+<!-- sn&#45;&gt;so -->
+<g id="edge5" class="edge">
+<title>sn-&gt;so</title>
+<path fill="none" stroke="#c8102e" stroke-width="2.4" d="M720.81,-106.24C736.18,-102.12 752.19,-98.44 767.47,-96 960.85,-65.12 1192.03,-67.35 1311.52,-71.35"></path>
+<polygon fill="#c8102e" stroke="#c8102e" stroke-width="2.4" points="1311.08,-74.84 1321.2,-71.69 1311.32,-67.84 1311.08,-74.84"></polygon>
+</g>
+<!-- ss&#45;&gt;sn -->
+<g id="edge8" class="edge">
+<title>ss-&gt;sn</title>
+<path fill="none" stroke="#9e9e9e" stroke-dasharray="5,2" d="M953.64,-216.61C925.76,-193.11 892.89,-170.09 858.62,-156 819.21,-139.79 772.66,-133.46 732.41,-131.5"></path>
+<polygon fill="#9e9e9e" stroke="#9e9e9e" points="732.6,-128.01 722.47,-131.11 732.32,-135 732.6,-128.01"></polygon>
+<text text-anchor="middle" x="813.05" y="-171" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#757575">no alcanzable (NAT)</text>
+<text text-anchor="middle" x="813.05" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#757575">se omite</text>
+</g>
+<!-- ss&#45;&gt;sc -->
+<g id="edge6" class="edge">
+<title>ss-&gt;sc</title>
+<path fill="none" stroke="#c8102e" stroke-width="1.8" d="M1122.41,-285.52C1178.57,-276.65 1251.73,-265.11 1307.64,-256.29"></path>
+<polygon fill="#c8102e" stroke="#c8102e" stroke-width="1.8" points="1307.99,-259.78 1317.33,-254.76 1306.9,-252.86 1307.99,-259.78"></polygon>
+</g>
+<!-- ss&#45;&gt;so -->
+<g id="edge7" class="edge">
+<title>ss-&gt;so</title>
+<path fill="none" stroke="#c8102e" stroke-width="1.8" d="M1122.67,-242.28C1161.95,-216.54 1209.25,-185.9 1252.25,-159 1272.17,-146.54 1293.87,-133.32 1314.09,-121.14"></path>
+<polygon fill="#c8102e" stroke="#c8102e" stroke-width="1.8" points="1315.72,-124.24 1322.49,-116.09 1312.12,-118.24 1315.72,-124.24"></polygon>
+</g>
+</g>
+</svg>

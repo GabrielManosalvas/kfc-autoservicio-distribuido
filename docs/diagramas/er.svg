@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="660pt" height="944pt" viewBox="0.00 0.00 660.06 944.20">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 922.6)">
+<title>ER</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-922.6 638.46,-922.6 638.46,21.6 -21.6,21.6"></polygon>
+<!-- Sucursal -->
+<g id="node1" class="node">
+<title>Sucursal</title>
+<polygon fill="#c8102e" stroke="none" points="12.23,-220 12.23,-242 149.5,-242 149.5,-220 12.23,-220"></polygon>
+<polygon fill="none" stroke="#999999" points="12.23,-220 12.23,-242 149.5,-242 149.5,-220 12.23,-220"></polygon>
+<text text-anchor="start" x="59.75" y="-229" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Sucursal</text>
+<polygon fill="none" stroke="#999999" points="12.23,-198 12.23,-220 149.5,-220 149.5,-198 12.23,-198"></polygon>
+<text text-anchor="start" x="17.23" y="-206" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_sucursal &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="12.23,-176 12.23,-198 149.5,-198 149.5,-176 12.23,-176"></polygon>
+<text text-anchor="start" x="17.23" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">codigo &nbsp;VARCHAR(10) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="12.23,-154 12.23,-176 149.5,-176 149.5,-154 12.23,-154"></polygon>
+<text text-anchor="start" x="17.23" y="-162" font-family="Helvetica,sans-Serif" font-size="10.00">nombre &nbsp;NVARCHAR(100)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-132 12.23,-154 149.5,-154 149.5,-132 12.23,-132"></polygon>
+<text text-anchor="start" x="17.23" y="-140" font-family="Helvetica,sans-Serif" font-size="10.00">ubicacion &nbsp;NVARCHAR(150)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-110 12.23,-132 149.5,-132 149.5,-110 12.23,-110"></polygon>
+<text text-anchor="start" x="17.23" y="-118" font-family="Helvetica,sans-Serif" font-size="10.00">ciudad &nbsp;NVARCHAR(60)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-88 12.23,-110 149.5,-110 149.5,-88 12.23,-88"></polygon>
+<text text-anchor="start" x="17.23" y="-96" font-family="Helvetica,sans-Serif" font-size="10.00">servidor &nbsp;VARCHAR(50)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-66 12.23,-88 149.5,-88 149.5,-66 12.23,-66"></polygon>
+<text text-anchor="start" x="17.23" y="-74" font-family="Helvetica,sans-Serif" font-size="10.00">base_datos &nbsp;VARCHAR(50)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-44 12.23,-66 149.5,-66 149.5,-44 12.23,-44"></polygon>
+<text text-anchor="start" x="17.23" y="-52" font-family="Helvetica,sans-Serif" font-size="10.00">ip_servidor &nbsp;VARCHAR(255)</text>
+<polygon fill="none" stroke="#999999" points="12.23,-22 12.23,-44 149.5,-44 149.5,-22 12.23,-22"></polygon>
+<text text-anchor="start" x="17.23" y="-30" font-family="Helvetica,sans-Serif" font-size="10.00">es_local &nbsp;BIT</text>
+<polygon fill="none" stroke="#999999" points="12.23,0 12.23,-22 149.5,-22 149.5,0 12.23,0"></polygon>
+<text text-anchor="start" x="17.23" y="-8" font-family="Helvetica,sans-Serif" font-size="10.00">estado &nbsp;VARCHAR(15)</text>
+</g>
+<!-- Pedido -->
+<g id="node3" class="node">
+<title>Pedido</title>
+<polygon fill="#1b1b1b" stroke="none" points="226.73,-425 226.73,-447 399.02,-447 399.02,-425 226.73,-425"></polygon>
+<polygon fill="none" stroke="#999999" points="226.73,-425 226.73,-447 399.02,-447 399.02,-425 226.73,-425"></polygon>
+<text text-anchor="start" x="296.21" y="-434" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Pedido</text>
+<polygon fill="none" stroke="#999999" points="226.73,-403 226.73,-425 399.02,-425 399.02,-403 226.73,-403"></polygon>
+<text text-anchor="start" x="231.73" y="-411" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_pedido &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="226.73,-381 226.73,-403 399.02,-403 399.02,-381 226.73,-381"></polygon>
+<text text-anchor="start" x="231.73" y="-389" font-family="Helvetica,sans-Serif" font-size="10.00">numero_pedido &nbsp;VARCHAR(20) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="226.73,-359 226.73,-381 399.02,-381 399.02,-359 226.73,-359"></polygon>
+<text text-anchor="start" x="231.73" y="-367" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_sucursal &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="226.73,-337 226.73,-359 399.02,-359 399.02,-337 226.73,-337"></polygon>
+<text text-anchor="start" x="231.73" y="-345" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_cliente &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="226.73,-315 226.73,-337 399.02,-337 399.02,-315 226.73,-315"></polygon>
+<text text-anchor="start" x="231.73" y="-323" font-family="Helvetica,sans-Serif" font-size="10.00">fecha &nbsp;DATETIME2</text>
+<polygon fill="none" stroke="#999999" points="226.73,-293 226.73,-315 399.02,-315 399.02,-293 226.73,-293"></polygon>
+<text text-anchor="start" x="231.73" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00">tipo_consumo &nbsp;VARCHAR(10)</text>
+<polygon fill="none" stroke="#999999" points="226.73,-271 226.73,-293 399.02,-293 399.02,-271 226.73,-271"></polygon>
+<text text-anchor="start" x="231.73" y="-279" font-family="Helvetica,sans-Serif" font-size="10.00">subtotal &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="226.73,-249 226.73,-271 399.02,-271 399.02,-249 226.73,-249"></polygon>
+<text text-anchor="start" x="231.73" y="-257" font-family="Helvetica,sans-Serif" font-size="10.00">iva &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="226.73,-227 226.73,-249 399.02,-249 399.02,-227 226.73,-227"></polygon>
+<text text-anchor="start" x="231.73" y="-235" font-family="Helvetica,sans-Serif" font-size="10.00">total &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="226.73,-205 226.73,-227 399.02,-227 399.02,-205 226.73,-205"></polygon>
+<text text-anchor="start" x="231.73" y="-213" font-family="Helvetica,sans-Serif" font-size="10.00">estado &nbsp;VARCHAR(15)</text>
+</g>
+<!-- Sucursal&#45;&gt;Pedido -->
+<g id="edge1" class="edge">
+<title>Sucursal-&gt;Pedido</title>
+<path fill="none" stroke="#555555" d="M149.22,-223.5C149.22,-223.5 218.36,-223.5 218.36,-223.5"></path>
+<polygon fill="#555555" stroke="#555555" points="218.36,-225.95 225.36,-223.5 218.36,-221.05 218.36,-225.95"></polygon>
+<text text-anchor="middle" x="198.8" y="-215.4" font-family="Helvetica,sans-Serif" font-size="9.00">registra</text>
+<text text-anchor="middle" x="223.63" y="-215.4" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="151.73" y="-215.4" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- Cliente -->
+<g id="node2" class="node">
+<title>Cliente</title>
+<polygon fill="#c8102e" stroke="none" points="0,-436 0,-458 161.73,-458 161.73,-436 0,-436"></polygon>
+<polygon fill="none" stroke="#999999" points="0,-436 0,-458 161.73,-458 161.73,-436 0,-436"></polygon>
+<text text-anchor="start" x="64.2" y="-445" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Cliente</text>
+<polygon fill="none" stroke="#999999" points="0,-414 0,-436 161.73,-436 161.73,-414 0,-414"></polygon>
+<text text-anchor="start" x="5" y="-422" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_cliente &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="0,-392 0,-414 161.73,-414 161.73,-392 0,-392"></polygon>
+<text text-anchor="start" x="5" y="-400" font-family="Helvetica,sans-Serif" font-size="10.00">identificacion &nbsp;VARCHAR(13) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="0,-370 0,-392 161.73,-392 161.73,-370 0,-370"></polygon>
+<text text-anchor="start" x="5" y="-378" font-family="Helvetica,sans-Serif" font-size="10.00">tipo_identificacion &nbsp;VARCHAR(20)</text>
+<polygon fill="none" stroke="#999999" points="0,-348 0,-370 161.73,-370 161.73,-348 0,-348"></polygon>
+<text text-anchor="start" x="5" y="-356" font-family="Helvetica,sans-Serif" font-size="10.00">nombres &nbsp;NVARCHAR(100)</text>
+<polygon fill="none" stroke="#999999" points="0,-326 0,-348 161.73,-348 161.73,-326 0,-326"></polygon>
+<text text-anchor="start" x="5" y="-334" font-family="Helvetica,sans-Serif" font-size="10.00">correo &nbsp;NVARCHAR(100)</text>
+<polygon fill="none" stroke="#999999" points="0,-304 0,-326 161.73,-326 161.73,-304 0,-304"></polygon>
+<text text-anchor="start" x="5" y="-312" font-family="Helvetica,sans-Serif" font-size="10.00">telefono &nbsp;VARCHAR(15)</text>
+<polygon fill="none" stroke="#999999" points="0,-282 0,-304 161.73,-304 161.73,-282 0,-282"></polygon>
+<text text-anchor="start" x="5" y="-290" font-family="Helvetica,sans-Serif" font-size="10.00">fecha_registro &nbsp;DATETIME2</text>
+</g>
+<!-- Cliente&#45;&gt;Pedido -->
+<g id="edge2" class="edge">
+<title>Cliente-&gt;Pedido</title>
+<path fill="none" stroke="#555555" d="M161.69,-364.5C161.69,-364.5 218.31,-364.5 218.31,-364.5"></path>
+<polygon fill="#555555" stroke="#555555" points="218.31,-366.95 225.31,-364.5 218.31,-362.05 218.31,-366.95"></polygon>
+<text text-anchor="middle" x="203.25" y="-356.4" font-family="Helvetica,sans-Serif" font-size="9.00">realiza</text>
+<text text-anchor="middle" x="223.57" y="-356.4" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="164.19" y="-356.4" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- DetallePedido -->
+<g id="node4" class="node">
+<title>DetallePedido</title>
+<polygon fill="#1b1b1b" stroke="none" points="464.58,-557 464.58,-579 616.31,-579 616.31,-557 464.58,-557"></polygon>
+<polygon fill="none" stroke="#999999" points="464.58,-557 464.58,-579 616.31,-579 616.31,-557 464.58,-557"></polygon>
+<text text-anchor="start" x="507.38" y="-566" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">DetallePedido</text>
+<polygon fill="none" stroke="#999999" points="464.58,-535 464.58,-557 616.31,-557 616.31,-535 464.58,-535"></polygon>
+<text text-anchor="start" x="469.58" y="-543" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_detalle &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="464.58,-513 464.58,-535 616.31,-535 616.31,-513 464.58,-513"></polygon>
+<text text-anchor="start" x="469.58" y="-521" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_pedido &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="464.58,-491 464.58,-513 616.31,-513 616.31,-491 464.58,-491"></polygon>
+<text text-anchor="start" x="469.58" y="-499" font-family="Helvetica,sans-Serif" font-size="10.00">tipo_item &nbsp;VARCHAR(10)</text>
+<polygon fill="none" stroke="#999999" points="464.58,-469 464.58,-491 616.31,-491 616.31,-469 464.58,-469"></polygon>
+<text text-anchor="start" x="469.58" y="-477" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_combo &nbsp;INT &nbsp;NULL</text>
+<polygon fill="none" stroke="#999999" points="464.58,-447 464.58,-469 616.31,-469 616.31,-447 464.58,-447"></polygon>
+<text text-anchor="start" x="469.58" y="-455" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_producto &nbsp;INT &nbsp;NULL</text>
+<polygon fill="none" stroke="#999999" points="464.58,-425 464.58,-447 616.31,-447 616.31,-425 464.58,-425"></polygon>
+<text text-anchor="start" x="469.58" y="-433" font-family="Helvetica,sans-Serif" font-size="10.00">cantidad &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="464.58,-403 464.58,-425 616.31,-425 616.31,-403 464.58,-403"></polygon>
+<text text-anchor="start" x="469.58" y="-411" font-family="Helvetica,sans-Serif" font-size="10.00">precio_unitario &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="464.58,-381 464.58,-403 616.31,-403 616.31,-381 464.58,-381"></polygon>
+<text text-anchor="start" x="469.58" y="-389" font-family="Helvetica,sans-Serif" font-size="10.00">subtotal &nbsp;(calculada)</text>
+</g>
+<!-- Pedido&#45;&gt;DetallePedido -->
+<g id="edge3" class="edge">
+<title>Pedido-&gt;DetallePedido</title>
+<path fill="none" stroke="#555555" d="M398.91,-414C398.91,-414 456.22,-414 456.22,-414"></path>
+<polygon fill="#555555" stroke="#555555" points="456.22,-416.45 463.22,-414 456.22,-411.55 456.22,-416.45"></polygon>
+<text text-anchor="middle" x="444.58" y="-416.7" font-family="Helvetica,sans-Serif" font-size="9.00">contiene</text>
+<text text-anchor="middle" x="461.49" y="-405.9" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="401.41" y="-405.9" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- Pago -->
+<g id="node5" class="node">
+<title>Pago</title>
+<polygon fill="#1b1b1b" stroke="none" points="473.48,-242 473.48,-264 607.4,-264 607.4,-242 473.48,-242"></polygon>
+<polygon fill="none" stroke="#999999" points="473.48,-242 473.48,-264 607.4,-264 607.4,-242 473.48,-242"></polygon>
+<text text-anchor="start" x="528.22" y="-251" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Pago</text>
+<polygon fill="none" stroke="#999999" points="473.48,-220 473.48,-242 607.4,-242 607.4,-220 473.48,-220"></polygon>
+<text text-anchor="start" x="478.48" y="-228" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_pago &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="473.48,-198 473.48,-220 607.4,-220 607.4,-198 473.48,-198"></polygon>
+<text text-anchor="start" x="478.48" y="-206" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_pedido &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="473.48,-176 473.48,-198 607.4,-198 607.4,-176 473.48,-176"></polygon>
+<text text-anchor="start" x="478.48" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_forma_pago &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="473.48,-154 473.48,-176 607.4,-176 607.4,-154 473.48,-154"></polygon>
+<text text-anchor="start" x="478.48" y="-162" font-family="Helvetica,sans-Serif" font-size="10.00">monto &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="473.48,-132 473.48,-154 607.4,-154 607.4,-132 473.48,-132"></polygon>
+<text text-anchor="start" x="478.48" y="-140" font-family="Helvetica,sans-Serif" font-size="10.00">referencia &nbsp;NVARCHAR(50)</text>
+<polygon fill="none" stroke="#999999" points="473.48,-110 473.48,-132 607.4,-132 607.4,-110 473.48,-110"></polygon>
+<text text-anchor="start" x="478.48" y="-118" font-family="Helvetica,sans-Serif" font-size="10.00">fecha &nbsp;DATETIME2</text>
+<polygon fill="none" stroke="#999999" points="473.48,-88 473.48,-110 607.4,-110 607.4,-88 473.48,-88"></polygon>
+<text text-anchor="start" x="478.48" y="-96" font-family="Helvetica,sans-Serif" font-size="10.00">estado &nbsp;VARCHAR(15)</text>
+</g>
+<!-- Pedido&#45;&gt;Pago -->
+<g id="edge4" class="edge">
+<title>Pedido-&gt;Pago</title>
+<path fill="none" stroke="#555555" d="M398.91,-234.5C398.91,-234.5 465.29,-234.5 465.29,-234.5"></path>
+<polygon fill="#555555" stroke="#555555" points="465.29,-236.95 472.29,-234.5 465.29,-232.05 465.29,-236.95"></polygon>
+<text text-anchor="middle" x="456.62" y="-237.2" font-family="Helvetica,sans-Serif" font-size="9.00">se paga con</text>
+<text text-anchor="middle" x="470.55" y="-226.4" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="401.41" y="-226.4" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- FormaPago -->
+<g id="node6" class="node">
+<title>FormaPago</title>
+<polygon fill="#c8102e" stroke="none" points="240.92,-143 240.92,-165 384.84,-165 384.84,-143 240.92,-143"></polygon>
+<polygon fill="none" stroke="#999999" points="240.92,-143 240.92,-165 384.84,-165 384.84,-143 240.92,-143"></polygon>
+<text text-anchor="start" x="285.37" y="-152" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">FormaPago</text>
+<polygon fill="none" stroke="#999999" points="240.92,-121 240.92,-143 384.84,-143 384.84,-121 240.92,-121"></polygon>
+<text text-anchor="start" x="245.92" y="-129" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_forma_pago &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="240.92,-99 240.92,-121 384.84,-121 384.84,-99 240.92,-99"></polygon>
+<text text-anchor="start" x="245.92" y="-107" font-family="Helvetica,sans-Serif" font-size="10.00">nombre &nbsp;NVARCHAR(50) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="240.92,-77 240.92,-99 384.84,-99 384.84,-77 240.92,-77"></polygon>
+<text text-anchor="start" x="245.92" y="-85" font-family="Helvetica,sans-Serif" font-size="10.00">requiere_referencia &nbsp;BIT</text>
+<polygon fill="none" stroke="#999999" points="240.92,-55 240.92,-77 384.84,-77 384.84,-55 240.92,-55"></polygon>
+<text text-anchor="start" x="245.92" y="-63" font-family="Helvetica,sans-Serif" font-size="10.00">paga_en_caja &nbsp;BIT</text>
+<polygon fill="none" stroke="#999999" points="240.92,-33 240.92,-55 384.84,-55 384.84,-33 240.92,-33"></polygon>
+<text text-anchor="start" x="245.92" y="-41" font-family="Helvetica,sans-Serif" font-size="10.00">activo &nbsp;BIT</text>
+</g>
+<!-- FormaPago&#45;&gt;Pago -->
+<g id="edge5" class="edge">
+<title>FormaPago-&gt;Pago</title>
+<path fill="none" stroke="#555555" d="M384.57,-126.5C384.57,-126.5 465.24,-126.5 465.24,-126.5"></path>
+<polygon fill="#555555" stroke="#555555" points="465.24,-128.95 472.24,-126.5 465.24,-124.05 465.24,-128.95"></polygon>
+<text text-anchor="middle" x="417.65" y="-118.4" font-family="Helvetica,sans-Serif" font-size="9.00">tipo</text>
+<text text-anchor="middle" x="470.51" y="-118.4" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="387.07" y="-118.4" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- Combo -->
+<g id="node7" class="node">
+<title>Combo</title>
+<polygon fill="#c8102e" stroke="none" points="240.08,-879 240.08,-901 385.68,-901 385.68,-879 240.08,-879"></polygon>
+<polygon fill="none" stroke="#999999" points="240.08,-879 240.08,-901 385.68,-901 385.68,-879 240.08,-879"></polygon>
+<text text-anchor="start" x="295.66" y="-888" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Combo</text>
+<polygon fill="none" stroke="#999999" points="240.08,-857 240.08,-879 385.68,-879 385.68,-857 240.08,-857"></polygon>
+<text text-anchor="start" x="245.08" y="-865" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_combo &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="240.08,-835 240.08,-857 385.68,-857 385.68,-835 240.08,-835"></polygon>
+<text text-anchor="start" x="245.08" y="-843" font-family="Helvetica,sans-Serif" font-size="10.00">codigo &nbsp;VARCHAR(10) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="240.08,-813 240.08,-835 385.68,-835 385.68,-813 240.08,-813"></polygon>
+<text text-anchor="start" x="245.08" y="-821" font-family="Helvetica,sans-Serif" font-size="10.00">nombre &nbsp;NVARCHAR(80)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-791 240.08,-813 385.68,-813 385.68,-791 240.08,-791"></polygon>
+<text text-anchor="start" x="245.08" y="-799" font-family="Helvetica,sans-Serif" font-size="10.00">descripcion &nbsp;NVARCHAR(200)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-769 240.08,-791 385.68,-791 385.68,-769 240.08,-769"></polygon>
+<text text-anchor="start" x="245.08" y="-777" font-family="Helvetica,sans-Serif" font-size="10.00">precio &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-747 240.08,-769 385.68,-769 385.68,-747 240.08,-747"></polygon>
+<text text-anchor="start" x="245.08" y="-755" font-family="Helvetica,sans-Serif" font-size="10.00">activo &nbsp;BIT</text>
+</g>
+<!-- Combo&#45;&gt;DetallePedido -->
+<g id="edge6" class="edge">
+<title>Combo-&gt;DetallePedido</title>
+<path fill="none" stroke="#555555" d="M313.86,-747.1C313.86,-735.33 313.86,-727 313.86,-727 313.86,-727 470.86,-727 470.86,-727 470.86,-727 470.86,-587.2 470.86,-587.2"></path>
+<polygon fill="#555555" stroke="#555555" points="473.31,-587.2 470.86,-580.2 468.41,-587.2 473.31,-587.2"></polygon>
+<text text-anchor="middle" x="430.19" y="-718.9" font-family="Helvetica,sans-Serif" font-size="9.00">vendido en</text>
+<text text-anchor="middle" x="467.61" y="-581.39" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="311.36" y="-739" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- ComboProducto -->
+<g id="node8" class="node">
+<title>ComboProducto</title>
+<polygon fill="#6b6b6b" stroke="none" points="481.25,-685 481.25,-707 599.63,-707 599.63,-685 481.25,-685"></polygon>
+<polygon fill="none" stroke="#999999" points="481.25,-685 481.25,-707 599.63,-707 599.63,-685 481.25,-685"></polygon>
+<text text-anchor="start" x="501.28" y="-694" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">ComboProducto</text>
+<polygon fill="none" stroke="#999999" points="481.25,-663 481.25,-685 599.63,-685 599.63,-663 481.25,-663"></polygon>
+<text text-anchor="start" x="486.25" y="-671" font-family="Helvetica,sans-Serif" font-size="10.00">PK FK &nbsp;id_combo &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="481.25,-641 481.25,-663 599.63,-663 599.63,-641 481.25,-641"></polygon>
+<text text-anchor="start" x="486.25" y="-649" font-family="Helvetica,sans-Serif" font-size="10.00">PK FK &nbsp;id_producto &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="481.25,-619 481.25,-641 599.63,-641 599.63,-619 481.25,-619"></polygon>
+<text text-anchor="start" x="486.25" y="-627" font-family="Helvetica,sans-Serif" font-size="10.00">cantidad &nbsp;TINYINT</text>
+</g>
+<!-- Combo&#45;&gt;ComboProducto -->
+<g id="edge8" class="edge">
+<title>Combo-&gt;ComboProducto</title>
+<path fill="none" stroke="#555555" d="M385.48,-798.33C390.05,-798.33 392.86,-798.33 392.86,-798.33 392.86,-798.33 392.86,-685 392.86,-685 392.86,-685 472.75,-685 472.75,-685"></path>
+<polygon fill="#555555" stroke="#555555" points="472.75,-687.45 479.75,-685 472.75,-682.55 472.75,-687.45"></polygon>
+<text text-anchor="middle" x="406.87" y="-697.31" font-family="Helvetica,sans-Serif" font-size="9.00">incluye</text>
+<text text-anchor="middle" x="478.02" y="-676.9" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="387.98" y="-790.23" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- AuditoriaPrecio -->
+<g id="node11" class="node">
+<title>AuditoriaPrecio</title>
+<polygon fill="#6b6b6b" stroke="none" points="464.02,-879 464.02,-901 616.86,-901 616.86,-879 464.02,-879"></polygon>
+<polygon fill="none" stroke="#999999" points="464.02,-879 464.02,-901 616.86,-901 616.86,-879 464.02,-879"></polygon>
+<text text-anchor="start" x="503.21" y="-888" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">AuditoriaPrecio</text>
+<polygon fill="none" stroke="#999999" points="464.02,-857 464.02,-879 616.86,-879 616.86,-857 464.02,-857"></polygon>
+<text text-anchor="start" x="469.02" y="-865" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_auditoria &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="464.02,-835 464.02,-857 616.86,-857 616.86,-835 464.02,-835"></polygon>
+<text text-anchor="start" x="469.02" y="-843" font-family="Helvetica,sans-Serif" font-size="10.00">tabla &nbsp;VARCHAR(20)</text>
+<polygon fill="none" stroke="#999999" points="464.02,-813 464.02,-835 616.86,-835 616.86,-813 464.02,-813"></polygon>
+<text text-anchor="start" x="469.02" y="-821" font-family="Helvetica,sans-Serif" font-size="10.00">codigo &nbsp;VARCHAR(10)</text>
+<polygon fill="none" stroke="#999999" points="464.02,-791 464.02,-813 616.86,-813 616.86,-791 464.02,-791"></polygon>
+<text text-anchor="start" x="469.02" y="-799" font-family="Helvetica,sans-Serif" font-size="10.00">precio_anterior &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="464.02,-769 464.02,-791 616.86,-791 616.86,-769 464.02,-769"></polygon>
+<text text-anchor="start" x="469.02" y="-777" font-family="Helvetica,sans-Serif" font-size="10.00">precio_nuevo &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="464.02,-747 464.02,-769 616.86,-769 616.86,-747 464.02,-747"></polygon>
+<text text-anchor="start" x="469.02" y="-755" font-family="Helvetica,sans-Serif" font-size="10.00">usuario / equipo / fecha</text>
+</g>
+<!-- Combo&#45;&gt;AuditoriaPrecio -->
+<g id="edge11" class="edge">
+<title>Combo-&gt;AuditoriaPrecio</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M385.51,-849.67C385.51,-849.67 455.97,-849.67 455.97,-849.67"></path>
+<polygon fill="#555555" stroke="#555555" points="462.97,-849.67 455.97,-852.82 460.69,-849.67 455.97,-849.67 455.97,-849.67 455.97,-849.67 460.69,-849.67 455.97,-846.52 462.97,-849.67"></polygon>
+<text text-anchor="middle" x="407.98" y="-841.57" font-family="Helvetica,sans-Serif" font-size="9.00">trigger</text>
+</g>
+<!-- Producto -->
+<g id="node9" class="node">
+<title>Producto</title>
+<polygon fill="#c8102e" stroke="none" points="240.08,-685 240.08,-707 385.68,-707 385.68,-685 240.08,-685"></polygon>
+<polygon fill="none" stroke="#999999" points="240.08,-685 240.08,-707 385.68,-707 385.68,-685 240.08,-685"></polygon>
+<text text-anchor="start" x="290.94" y="-694" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Producto</text>
+<polygon fill="none" stroke="#999999" points="240.08,-663 240.08,-685 385.68,-685 385.68,-663 240.08,-663"></polygon>
+<text text-anchor="start" x="245.08" y="-671" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_producto &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="240.08,-641 240.08,-663 385.68,-663 385.68,-641 240.08,-641"></polygon>
+<text text-anchor="start" x="245.08" y="-649" font-family="Helvetica,sans-Serif" font-size="10.00">codigo &nbsp;VARCHAR(10) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="240.08,-619 240.08,-641 385.68,-641 385.68,-619 240.08,-619"></polygon>
+<text text-anchor="start" x="245.08" y="-627" font-family="Helvetica,sans-Serif" font-size="10.00">FK &nbsp;id_categoria &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="240.08,-597 240.08,-619 385.68,-619 385.68,-597 240.08,-597"></polygon>
+<text text-anchor="start" x="245.08" y="-605" font-family="Helvetica,sans-Serif" font-size="10.00">nombre &nbsp;NVARCHAR(80)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-575 240.08,-597 385.68,-597 385.68,-575 240.08,-575"></polygon>
+<text text-anchor="start" x="245.08" y="-583" font-family="Helvetica,sans-Serif" font-size="10.00">descripcion &nbsp;NVARCHAR(200)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-553 240.08,-575 385.68,-575 385.68,-553 240.08,-553"></polygon>
+<text text-anchor="start" x="245.08" y="-561" font-family="Helvetica,sans-Serif" font-size="10.00">precio &nbsp;DECIMAL(10,2)</text>
+<polygon fill="none" stroke="#999999" points="240.08,-531 240.08,-553 385.68,-553 385.68,-531 240.08,-531"></polygon>
+<text text-anchor="start" x="245.08" y="-539" font-family="Helvetica,sans-Serif" font-size="10.00">stock &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="240.08,-509 240.08,-531 385.68,-531 385.68,-509 240.08,-509"></polygon>
+<text text-anchor="start" x="245.08" y="-517" font-family="Helvetica,sans-Serif" font-size="10.00">es_adicional &nbsp;BIT</text>
+<polygon fill="none" stroke="#999999" points="240.08,-487 240.08,-509 385.68,-509 385.68,-487 240.08,-487"></polygon>
+<text text-anchor="start" x="245.08" y="-495" font-family="Helvetica,sans-Serif" font-size="10.00">activo &nbsp;BIT</text>
+</g>
+<!-- Producto&#45;&gt;DetallePedido -->
+<g id="edge7" class="edge">
+<title>Producto-&gt;DetallePedido</title>
+<path fill="none" stroke="#555555" d="M385.51,-533C385.51,-533 456.07,-533 456.07,-533"></path>
+<polygon fill="#555555" stroke="#555555" points="456.07,-535.45 463.07,-533 456.07,-530.55 456.07,-535.45"></polygon>
+<text text-anchor="middle" x="444.81" y="-535.7" font-family="Helvetica,sans-Serif" font-size="9.00">adicional en</text>
+<text text-anchor="middle" x="461.34" y="-524.9" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="388.01" y="-524.9" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- Producto&#45;&gt;ComboProducto -->
+<g id="edge9" class="edge">
+<title>Producto-&gt;ComboProducto</title>
+<path fill="none" stroke="#555555" d="M385.51,-641C385.51,-641 472.9,-641 472.9,-641"></path>
+<polygon fill="#555555" stroke="#555555" points="472.9,-643.45 479.9,-641 472.9,-638.55 472.9,-643.45"></polygon>
+<text text-anchor="middle" x="452.21" y="-632.9" font-family="Helvetica,sans-Serif" font-size="9.00">forma parte</text>
+<text text-anchor="middle" x="478.17" y="-632.9" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="388.01" y="-632.9" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<!-- Producto&#45;&gt;AuditoriaPrecio -->
+<g id="edge12" class="edge">
+<title>Producto-&gt;AuditoriaPrecio</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M385.31,-663C428.84,-663 475.86,-663 475.86,-663 475.86,-663 475.86,-739.05 475.86,-739.05"></path>
+<polygon fill="#555555" stroke="#555555" points="475.86,-746.05 472.71,-739.05 475.86,-743.77 475.86,-739.05 475.86,-739.05 475.86,-739.05 475.86,-743.77 479.01,-739.05 475.86,-746.05"></polygon>
+<text text-anchor="middle" x="455.86" y="-654.9" font-family="Helvetica,sans-Serif" font-size="9.00">trigger</text>
+</g>
+<!-- Categoria -->
+<g id="node10" class="node">
+<title>Categoria</title>
+<polygon fill="#c8102e" stroke="none" points="8.07,-630 8.07,-652 153.67,-652 153.67,-630 8.07,-630"></polygon>
+<polygon fill="none" stroke="#999999" points="8.07,-630 8.07,-652 153.67,-652 153.67,-630 8.07,-630"></polygon>
+<text text-anchor="start" x="57.81" y="-639" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="white">Categoria</text>
+<polygon fill="none" stroke="#999999" points="8.07,-608 8.07,-630 153.67,-630 153.67,-608 8.07,-608"></polygon>
+<text text-anchor="start" x="13.07" y="-616" font-family="Helvetica,sans-Serif" font-size="10.00">PK &nbsp;id_categoria &nbsp;INT</text>
+<polygon fill="none" stroke="#999999" points="8.07,-586 8.07,-608 153.67,-608 153.67,-586 8.07,-586"></polygon>
+<text text-anchor="start" x="13.07" y="-594" font-family="Helvetica,sans-Serif" font-size="10.00">nombre &nbsp;NVARCHAR(50) &nbsp;UQ</text>
+<polygon fill="none" stroke="#999999" points="8.07,-564 8.07,-586 153.67,-586 153.67,-564 8.07,-564"></polygon>
+<text text-anchor="start" x="13.07" y="-572" font-family="Helvetica,sans-Serif" font-size="10.00">descripcion &nbsp;NVARCHAR(150)</text>
+<polygon fill="none" stroke="#999999" points="8.07,-542 8.07,-564 153.67,-564 153.67,-542 8.07,-542"></polygon>
+<text text-anchor="start" x="13.07" y="-550" font-family="Helvetica,sans-Serif" font-size="10.00">orden &nbsp;TINYINT</text>
+</g>
+<!-- Categoria&#45;&gt;Producto -->
+<g id="edge10" class="edge">
+<title>Categoria-&gt;Producto</title>
+<path fill="none" stroke="#555555" d="M153.64,-597C153.64,-597 231.85,-597 231.85,-597"></path>
+<polygon fill="#555555" stroke="#555555" points="231.85,-599.45 238.85,-597 231.85,-594.55 231.85,-599.45"></polygon>
+<text text-anchor="middle" x="178.73" y="-588.9" font-family="Helvetica,sans-Serif" font-size="9.00">agrupa</text>
+<text text-anchor="middle" x="237.11" y="-588.9" font-family="Helvetica,sans-Serif" font-size="9.00">N</text>
+<text text-anchor="middle" x="156.14" y="-588.9" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+</g>
+</svg>

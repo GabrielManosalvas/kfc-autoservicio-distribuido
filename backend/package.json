@@ -1,0 +1,24 @@
+{
+  "name": "kfc-autoservicio-backend",
+  "version": "1.0.0",
+  "description": "Backend de una sucursal KFC con máquina de autoservicio (sistema distribuido con SQL Server y Linked Servers)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "norte": "node src/server.js --env=.env",
+    "centro": "node src/server.js --env=.env.centro",
+    "sur": "node src/server.js --env=.env.sur",
+    "oeste": "node src/server.js --env=.env.oeste"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1"
+  },
+  "license": "MIT"
+}

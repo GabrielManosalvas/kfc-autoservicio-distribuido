@@ -1,0 +1,11 @@
+{
+  "name": "kfc-informe",
+  "private": true,
+  "description": "Genera docs/Informe_Tecnico_KFC.docx",
+  "scripts": {
+    "generar": "node generar-informe.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

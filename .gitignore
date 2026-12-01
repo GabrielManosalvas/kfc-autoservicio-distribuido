@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+~$*
+config/norte.env
+.env.*
+!.env.example
+tools/capturas/node_modules/
+tools/informe/node_modules/

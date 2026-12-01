@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de sucursales · KFC Autoservicio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Barlow:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <header class="p-barra">
+    <div class="p-marca"><span class="marca-mini">KFC</span> Panel de la red de sucursales</div>
+    <div class="p-local" id="p-local">Cargando…</div>
+    <a class="btn btn-borde btn-chico" href="index.html">Ir al autoservicio <span data-ico="flecha"></span></a>
+  </header>
+
+  <nav class="p-tabs">
+    <button class="p-tab activa" data-tab="red"><span data-ico="red"></span> Estado de la red</button>
+    <button class="p-tab" data-tab="consultas"><span data-ico="datos"></span> Consultas distribuidas</button>
+    <button class="p-tab" data-tab="pedidos"><span data-ico="recibo"></span> Pedidos de esta sucursal</button>
+  </nav>
+
+  <main class="p-main">
+    <!-- Red -->
+    <section id="tab-red" class="p-seccion">
+      <div class="p-cabecera">
+        <h2>Sucursales y Linked Servers</h2>
+        <button class="btn btn-negro btn-chico" id="btn-red"><span data-ico="actualizar"></span> Probar conectividad</button>
+      </div>
+      <div class="sucursales" id="sucursales"></div>
+      <h3>Linked Servers configurados en este servidor (sys.servers)</h3>
+      <div class="tabla-caja"><table id="tabla-linked"></table></div>
+    </section>
+
+    <!-- Consultas -->
+    <section id="tab-consultas" class="p-seccion oculto">
+      <div class="p-cabecera">
+        <h2>Las 10 consultas distribuidas</h2>
+        <button class="btn btn-rojo btn-chico" id="btn-todas">▶ Ejecutar las 10</button>
+      </div>
+      <div class="consultas">
+        <ol class="lista-consultas" id="lista-consultas"></ol>
+        <div class="detalle-consulta" id="detalle-consulta">
+          <p class="vacio">Seleccione una consulta de la lista.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pedidos -->
+    <section id="tab-pedidos" class="p-seccion oculto">
+      <div class="p-cabecera">
+        <h2>Últimos pedidos registrados en esta sucursal</h2>
+        <button class="btn btn-negro btn-chico" id="btn-pedidos"><span data-ico="actualizar"></span> Actualizar</button>
+      </div>
+      <div class="tabla-caja"><table id="tabla-pedidos"></table></div>
+    </section>
+  </main>
+
+  <script src="js/iconos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+:root {
+  --rojo: #c8102e;
+  --rojo-osc: #9e0b23;
+  --negro: #1b1b1b;
+  --gris: #6b6b6b;
+  --linea: #e6e1da;
+  --crema: #f7f3ee;
+  --blanco: #ffffff;
+  --verde: #1f8a4c;
+  --ambar: #c77700;
+  --radio: 14px;
+  --sombra: 0 6px 18px rgba(0, 0, 0, .08);
+  --fuente: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulo: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--fuente);
+  color: var(--negro);
+  background: var(--crema);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+input, select { font: inherit; }
+.oculto { display: none !important; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .9rem 1.4rem; border-radius: 999px; font-weight: 700;
+  transition: transform .08s ease, background .15s ease, opacity .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-rojo { background: var(--rojo); color: var(--blanco); }
+.btn-rojo:hover:not(:disabled) { background: var(--rojo-osc); }
+.btn-negro { background: var(--negro); color: var(--blanco); }
+.btn-borde { border: 2px solid var(--negro); }
+.btn-grande { font-size: 1.25rem; padding: 1.1rem 2rem; }
+
+.punto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #bbb; }
+.punto.ok { background: #31c46b; box-shadow: 0 0 0 3px rgba(49, 196, 107, .25); }
+.punto.mal { background: #e5484d; box-shadow: 0 0 0 3px rgba(229, 72, 77, .25); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--negro); color: #fff; padding: .9rem 1.3rem; border-radius: 12px;
+  box-shadow: var(--sombra); z-index: 100; max-width: 90vw; font-weight: 600;
+}
+.toast.error { background: var(--rojo); }
+
+/* Ilustraciones (a color) e iconos de línea: ver js/iconos.js */
+.ilus { width: 1em; height: 1em; display: block; }
+.i { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex: none; display: inline-block; }
