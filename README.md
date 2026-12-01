@@ -4,6 +4,8 @@ Proyecto del segundo parcial de **Bases de Datos**: diseño, modelado e implemen
 
 ![Arquitectura](docs/diagramas/arquitectura.png)
 
+**Repositorio (privado):** https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido
+
 ## Tecnologías
 - **Base de datos:** Microsoft SQL Server 2019/2022 (T-SQL, Linked Server, OPENQUERY, EXEC AT)
 - **Backend:** Node.js 18+, Express, mssql

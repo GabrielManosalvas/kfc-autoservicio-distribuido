@@ -108,7 +108,7 @@ const portada = [
   new Paragraph({ alignment: AlignmentType.CENTER, children: [pendiente('[Integrante 2]')], spacing: { after: 40 } }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [pendiente('[Integrante 3]')], spacing: { after: 300 } }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Docente: '), pendiente('[Nombre del docente]')], spacing: { after: 60 } }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Repositorio: '), pendiente('[enlace al repositorio privado]')], spacing: { after: 900 } }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Repositorio: '), t('https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido (privado)')], spacing: { after: 900 } }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [t('Sangolquí, diciembre de 2026')] }),
 ];
 
@@ -396,7 +396,7 @@ add(h1('Anexo A. Estructura del repositorio'),
 ├── config/             norte.env (no se sube), scripts de red
 ├── tools/              generar-sql.js · capturas/ (Playwright) · informe/
 └── docs/               informe, diagramas, capturas y guías`),
-  p([t('Repositorio: '), pendiente('[enlace al repositorio privado]')]));
+  p([t('Repositorio: '), t('https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido (privado)')]));
 
 // ---------------------------------------------------------------- documento
 const pie = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
