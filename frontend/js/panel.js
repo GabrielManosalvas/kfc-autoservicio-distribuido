@@ -91,7 +91,13 @@ function pintarResultado(r) {
   const aviso = d.omitidas && d.omitidas.length
     ? `<p class="aviso-omitidas">${ico('alerta')} Tolerancia a fallos: se omitió ${d.omitidas.map((o) => `<b>${escapar(o.sucursal)}</b>`).join(', ')}
        porque no respondió. Consulta ejecutada con: ${d.incluidas.map(escapar).join(', ')}.</p>` : '';
-  cont.innerHTML = `${aviso}<div class="resultado-info"><span>${ico('check')} ${d.total_filas} fila(s)</span><span>${ico('reloj')} ${d.ms} ms</span>
+  // Consulta delegada al nodo coordinador: se muestra el SQL que realmente se ejecutó allí
+  const delegada = d.delegada
+    ? `<p class="aviso-delegada">${ico('red')} Esta máquina no admite Linked Servers salientes (Azure SQL Database):
+       la consulta se delegó al <b>nodo coordinador ${escapar(d.via)}</b>, que consultó a ${d.incluidas.map(escapar).join(', ')}.</p>` : '';
+  const pre = document.querySelector('#detalle-consulta pre.sql');
+  if (d.delegada && pre && d.sql) pre.innerHTML = resaltar(d.sql);
+  cont.innerHTML = `${delegada}${aviso}<div class="resultado-info"><span>${ico('check')} ${d.total_filas} fila(s)</span><span>${ico('reloj')} ${d.ms} ms</span>
     <span class="vacio">${new Date(d.ejecutado).toLocaleString('es-EC')}</span></div>
     <div class="tabla-caja"><table id="tabla-resultado"></table></div>`;
   tabla($('#tabla-resultado'), d.filas, d.columnas);

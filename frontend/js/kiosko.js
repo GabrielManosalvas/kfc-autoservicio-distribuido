@@ -323,7 +323,8 @@ function datosClienteValidos() {
   return okId && $('#cli-nombres').value.trim().length >= 3 && okCorreo;
 }
 function validarPago() {
-  $('#btn-pagar').disabled = !(estado.formaPago && estado.carrito.length && datosClienteValidos());
+  const datosOk = datosClienteValidos(); // siempre: así el aviso de la cédula aparece mientras se escribe
+  $('#btn-pagar').disabled = !(estado.formaPago && estado.carrito.length && datosOk);
 }
 ['#cli-id', '#cli-nombres', '#cli-correo', '#cli-telefono'].forEach((s) => $(s).addEventListener('input', validarPago));
 $('#cli-id').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });

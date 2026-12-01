@@ -67,3 +67,4 @@ pre.sql .srv { color: #ffd54f; }
 .p-tab { display: inline-flex; align-items: center; gap: .45rem; }
 .btn .i, .resultado-info .i, .error-txt .i { margin-right: .15rem; }
 .aviso-omitidas { margin: .9rem 0 0; padding: .7rem .9rem; border-radius: 8px; background: #fff4dc; color: #7a4b00; border: 1px solid #f2d08a; font-size: .92rem; }
+.aviso-delegada { margin: .9rem 0 0; padding: .7rem .9rem; border-radius: 8px; background: #e8f1fb; color: #0b3d6e; border: 1px solid #a9cbef; font-size: .92rem; }

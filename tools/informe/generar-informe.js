@@ -126,7 +126,7 @@ const add = (...x) => destino.push(...x.flat());
 
 add(h1('1. Introducción'),
   p('Las cadenas de comida rápida usan cada vez más máquinas de autoservicio para que el cliente arme su pedido, lo pague y lo retire sin hacer fila en caja. En una cadena con varias sucursales, cada local debe seguir vendiendo aunque falle la comunicación con los demás, y la empresa necesita información consolidada de todas sus ventas, inventarios y precios.'),
-  p('Este proyecto diseña, modela e implementa un sistema distribuido de bases de datos para las máquinas de autoservicio de KFC. La red tiene cuatro sucursales, cada una con su propio servidor SQL Server, su Backend y su Frontend. Para acercar el laboratorio a un escenario real, los servidores se reparten en tres plataformas: la Sucursal Norte en un servidor local (SQL Server 2022 en Docker), la Sucursal Sur en Amazon RDS y las sucursales Centro y Oeste en Azure SQL Database. Las sucursales se comunican mediante Linked Servers, sobre los que se ejecutan diez consultas distribuidas.'),
+  p('Este proyecto diseña, modela e implementa un sistema distribuido de bases de datos para las máquinas de autoservicio de KFC. La red tiene cuatro máquinas de autoservicio, una por sucursal, y cada una cuenta con su propio servidor de base de datos, su Backend y su Frontend. En este informe cada sucursal representa una máquina de autoservicio independiente (un nodo de la red). Para acercar el laboratorio a un escenario real, los servidores se reparten en tres plataformas: la Sucursal Norte en un servidor local (SQL Server 2022 en Docker), la Sucursal Sur en Amazon RDS y las sucursales Centro y Oeste en Azure SQL Database. Las sucursales se comunican mediante Linked Servers, sobre los que se ejecutan diez consultas distribuidas.'),
   p('El informe describe el modelo de datos, la arquitectura, la configuración de servidores, firewall y Linked Servers en cada plataforma, el Backend, el Frontend, las diez consultas distribuidas y las pruebas de integración, junto con los problemas encontrados y cómo se resolvieron.'));
 
 add(h1('2. Objetivos'), h2('2.1 Objetivo general'),
@@ -140,7 +140,7 @@ add(h1('2. Objetivos'), h2('2.1 Objetivo general'),
   vin('Integrar y probar el funcionamiento completo del sistema manteniendo el costo de la nube en cero.'));
 
 add(h1('3. Caso de estudio y requerimientos'),
-  p('KFC requiere máquinas interactivas en las que el cliente selecciona combos, agrega productos adicionales, elige una forma de pago y finaliza su compra. Para el proyecto se modelan cuatro sucursales de la ciudad de Guayaquil:'),
+  p('KFC requiere máquinas interactivas en las que el cliente selecciona combos, agrega productos adicionales, elige una forma de pago y finaliza su compra. Cada máquina tiene su propio servidor, Backend y base de datos, opera de forma independiente y, cuando hay conectividad, consulta la información de las demás. Para el proyecto se modelan cuatro máquinas, una en cada sucursal de la ciudad de Guayaquil (en adelante, «sucursal» y «máquina» designan al mismo nodo):'),
   tabla(['Sucursal', 'Ubicación', 'Plataforma', 'Servidor / endpoint', 'Base de datos'], [
     ['Norte (NOR)', 'Mall del Sol', 'Local · Docker (SQL Server 2022)', 'localhost,1433 (contenedor kfc-norte)', 'KFC_SucursalNorte'],
     ['Centro (CEN)', 'Malecón 2000', 'Azure SQL Database', 'kfc-sucursal-centro-fr.database.windows.net', 'KFC_SucursalCentro'],
@@ -226,7 +226,9 @@ add(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [t('5.1 Component
   vin('Autonomía local: la venta usa solo la base local; los Linked Servers se usan para consultas y sincronización, no para vender.'),
   vin('Transparencia de ubicación: las consultas acceden a los datos remotos con nombres de cuatro partes (servidor.base.esquema.tabla), OPENQUERY y EXEC … AT.'),
   h2('5.3 Tolerancia a fallos'),
-  p('Antes de ejecutar una consulta distribuida, el Backend prueba cada Linked Server con sp_testlinkedserver (en paralelo, cada uno con un límite de 5 segundos) y guarda el resultado durante 60 segundos. La consulta se genera solo con las sucursales que responden y el panel indica cuáles se omitieron. Por ejemplo, desde la Sucursal Sur la consulta se ejecuta con Centro, Sur y Oeste y avisa que se omitió Norte. Las consultas se escriben una sola vez como plantillas en backend/src/consultas.js y se expanden para cualquier número de sucursales.'));
+  p('Antes de ejecutar una consulta distribuida, el Backend prueba cada Linked Server con sp_testlinkedserver (en paralelo, cada uno con un límite de 5 segundos) y guarda el resultado durante 60 segundos. La consulta se genera solo con las sucursales que responden y el panel indica cuáles se omitieron. Por ejemplo, desde la Sucursal Sur la consulta se ejecuta con Centro, Sur y Oeste y avisa que se omitió Norte. Las consultas se escriben una sola vez como plantillas en backend/src/consultas.js y se expanden para cualquier número de sucursales.'),
+  h2('5.4 Nodo coordinador'),
+  p('Azure SQL Database no permite crear Linked Servers salientes, por lo que las máquinas Centro y Oeste no pueden consultar directamente a las demás. Para que todas las máquinas cumplan el requisito de consultar la información de la red, su Backend delega la consulta distribuida en un nodo coordinador (la máquina Norte, configurado con COORDINADOR_URL): Norte la ejecuta con sus Linked Servers y devuelve el resultado, y el panel de Centro u Oeste lo muestra indicando que se delegó. Si el coordinador no responde, la máquina lo informa y sigue vendiendo con normalidad.'));
 
 add(h1('6. Implementación de servidores y red'),
   h2('6.1 Sucursal Norte: servidor local en Docker'),
@@ -289,7 +291,7 @@ EXEC sp_testlinkedserver N'SUCURSAL_CENTRO';`),
     ['Centro (Azure)', 'No', '—', 'No', 'No'],
     ['Oeste (Azure)', 'No', 'No', 'No', '—'],
   ], [2160, 1800, 1800, 1800, 1800]),
-  p('Azure SQL Database no permite crear Linked Servers salientes; por eso Centro y Oeste participan solo como destino y las consultas distribuidas completas se ejecutan desde Norte.'),
+  p('Azure SQL Database no permite crear Linked Servers salientes; por eso Centro y Oeste no enlazan directamente con otras máquinas. Sus consultas distribuidas se delegan en el nodo coordinador Norte (sección 5.4), de modo que las cuatro máquinas pueden consultar la información de la red.'),
   h2('7.2 Problemas encontrados y soluciones'),
   tabla(['Problema', 'Causa', 'Solución'], [
     ['El Backend no conectaba (Login failed for kfc_app)', 'dotenv interpreta "#" como comentario y recortaba la clave', 'Clave entre comillas en el archivo .env'],
@@ -299,6 +301,8 @@ EXEC sp_testlinkedserver N'SUCURSAL_CENTRO';`),
     ['Consultas lentas en RDS', 'db.t3.micro con 1 GB y la caché fría tras arrancar', 'Calentar la instancia antes de usarla; apagarla cuando no se usa'],
     ['Docker sin DNS tras suspender la Mac', 'El resolvedor de Docker Desktop deja de responder', 'docker restart kfc-norte'],
     ['Consultas fallaban desde Sur', 'AWS no alcanza la red local (NAT)', 'Tolerancia a fallos: se omiten las sucursales caídas'],
+    ['Centro y Oeste no podían consultar a las demás', 'Azure SQL Database no admite Linked Servers salientes', 'Nodo coordinador: la consulta se delega en Norte'],
+    ['El aviso de cédula inválida no aparecía', 'La validación se omitía si no había forma de pago elegida', 'Validar la cédula siempre mientras se escribe'],
   ], [2900, 3230, 3230]));
 
 add(h1('8. Backend'),
@@ -313,7 +317,7 @@ add(h1('8. Backend'),
     ['GET /api/pedidos/:numero', 'Cabecera y detalle de un pedido (ticket)'],
     ['GET /api/red/estado', 'Prueba cada Linked Server y cuenta sus pedidos'],
     ['GET /api/distribuidas', 'Lista de las 10 consultas distribuidas'],
-    ['POST /api/distribuidas/:id/ejecutar', 'Ejecuta una consulta con las sucursales disponibles y devuelve columnas, filas, tiempo y sucursales omitidas'],
+    ['POST /api/distribuidas/:id/ejecutar', 'Ejecuta una consulta con las sucursales disponibles (o la delega en el nodo coordinador) y devuelve columnas, filas, tiempo y sucursales omitidas'],
   ], [3400, 5960]),
   p([b('Plantillas de consultas. '), t('Las 10 consultas se escriben una vez en backend/src/consultas.js con marcadores ({CADA}, {REMOTOS}, {S1}…). Al ejecutarse se expanden con nombres de 3 partes para la base local y de 4 partes para las remotas. El mismo archivo genera los scripts 05_consultas_distribuidas.sql de cada sucursal (tools/generar-sql.js).')]),
   p([b('Manejo de errores. '), t('Los errores de negocio del procedimiento (THROW 50000–50999, como stock insuficiente o cédula inválida) se devuelven como HTTP 400 con un mensaje claro; los fallos de conexión como HTTP 503.')]));
@@ -344,17 +348,24 @@ consultas.forEach((c) => {
 add(h1('11. Integración y pruebas'),
   tabla(['#', 'Caso de prueba', 'Resultado esperado', 'Resultado'], [
     ['1', 'Compra de un combo y un adicional con tarjeta como consumidor final (Norte)', 'Pedido PAGADO, pago APROBADO, ticket', 'OK · NOR-000035 (Figura 17)'],
-    ['2', 'Compra pagando en efectivo en caja', 'Pedido y pago quedan PENDIENTE', [pendiente('[verificar]')]],
-    ['3', 'Factura con cédula inválida', 'La pantalla y el Backend rechazan la cédula', [pendiente('[verificar]')]],
-    ['4', 'Pedido mayor al stock disponible', 'Error «Stock insuficiente» y rollback', [pendiente('[verificar]')]],
+    ['2', 'Compra pagando en efectivo en caja', 'Pedido y pago quedan PENDIENTE', 'OK · NOR-000083'],
+    ['3', 'Factura con cédula inválida', 'La pantalla y el Backend rechazan la cédula', 'OK · HTTP 400'],
+    ['4', 'Pedido mayor al stock disponible', 'Error «Stock insuficiente» y rollback', 'OK · stock sin cambios'],
     ['5', 'Pedido en el kiosko de Sur (AWS)', 'Se guarda en RDS y aparece en la consulta 1 desde Norte', 'OK · SUR-000023'],
     ['6', 'Panel de Sur con Norte inalcanzable', 'La consulta se ejecuta con Centro, Sur y Oeste y avisa la omisión', 'OK'],
     ['7', 'Las 10 consultas con las cuatro sucursales en línea', 'Devuelven datos de las cuatro sucursales', 'OK · 4–9 s por consulta'],
     ['8', 'Consulta 10 (sincronizar precio)', 'El precio de C001 queda igual en las cuatro bases', 'OK (Figura de la consulta 10)'],
     ['9', 'Bases de Azure en pausa', 'Se reanudan con la primera conexión (~1 min)', 'OK'],
     ['10', 'Infraestructura apagada (costo)', 'RDS detenida, Docker apagado, Azure en pausa', 'OK · costo USD 0'],
+    ['11', 'Consulta distribuida desde la máquina Centro (Azure)', 'Se delega en el coordinador Norte y muestra datos de las 4 máquinas', 'OK'],
   ], [500, 3500, 3100, 2260]),
-  p([t('Los casos marcados ', { italics: true }), pendiente('[verificar]'), t(' deben ejecutarse y documentarse antes de la entrega.', { italics: true })]));
+  h2('11.1 Evidencias de las pruebas'),
+  ...figura('capturas/F1_pago_efectivo.png', 'Prueba 2: pedido pagado en efectivo en caja', 624, 520),
+  ...figura('capturas/F1b_pago_efectivo_bd.png', 'Prueba 2: el pedido y el pago quedan PENDIENTE en la base'),
+  ...figura('capturas/F2_cedula_invalida.png', 'Prueba 3: la pantalla rechaza la cédula inválida y bloquea el pago', 624, 520),
+  ...figura('capturas/F2b_cedula_invalida_api.png', 'Prueba 3: el Backend también rechaza la cédula (HTTP 400)'),
+  ...figura('capturas/F3_stock_insuficiente.png', 'Prueba 4: pedido mayor al stock, error y ROLLBACK (stock y pedidos sin cambios)'),
+  ...figura('capturas/G1_coordinador_centro.png', 'Prueba 11: la máquina Centro (Azure) consulta la red a través del nodo coordinador Norte', 560, 600));
 
 add(h1('12. Conclusiones y recomendaciones'), h2('12.1 Conclusiones'),
   vin('Fragmentar horizontalmente los pedidos por sucursal y replicar el catálogo permite que cada sucursal venda sola y que, aun así, la empresa obtenga información global con consultas distribuidas.'),

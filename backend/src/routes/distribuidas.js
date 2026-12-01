@@ -4,6 +4,9 @@ const { consultas, expandir, servidor, etiqueta, IDS } = require('../consultas')
 
 const router = express.Router();
 const SUCURSAL_ID = Number(process.env.SUCURSAL_ID || 1);
+// Backend del nodo coordinador (p. ej. http://localhost:3000, Norte). Lo usan las máquinas
+// sin Linked Servers salientes (Azure SQL Database) para consultar a las demás.
+const COORDINADOR_URL = (process.env.COORDINADOR_URL || '').replace(/\/+$/, '');
 
 /**
  * Tolerancia a fallos: antes de una consulta distribuida se prueba cada Linked Server
@@ -49,6 +52,18 @@ router.post('/distribuidas/:id/ejecutar', async (req, res, next) => {
     const pool = await obtenerPool();
     const red = await sucursalesDisponibles(pool);
     if (red.disponibles.length < 2) {
+      // Nodo coordinador: esta máquina no puede crear Linked Servers (Azure SQL Database),
+      // así que delega la consulta en el nodo que sí alcanza a las demás (COORDINADOR_URL).
+      if (COORDINADOR_URL) {
+        try {
+          const r = await fetch(`${COORDINADOR_URL}/api/distribuidas/${c.id}/ejecutar`, { method: 'POST', signal: AbortSignal.timeout(150000) });
+          const datos = await r.json();
+          if (!r.ok) return res.status(r.status).json(datos);
+          return res.json({ ...datos, via: datos.sucursal_coordinadora || 'coordinador', delegada: true });
+        } catch (e) {
+          return res.status(503).json({ error: `El nodo coordinador (${COORDINADOR_URL}) no respondió: ${e.message}`, omitidas: red.caidas });
+        }
+      }
       return res.status(503).json({
         error: 'Desde esta sucursal no se alcanza ninguna otra (Linked Servers no disponibles). '
           + 'Ejecute las consultas distribuidas desde la sucursal Norte.',
@@ -68,7 +83,7 @@ router.post('/distribuidas/:id/ejecutar', async (req, res, next) => {
       : [];
     res.json({
       id: c.id, titulo: c.titulo, ms, total_filas: rs.length, columnas, filas: rs, sql: texto, ejecutado: new Date(),
-      incluidas: red.disponibles.map(etiqueta), omitidas: red.caidas,
+      incluidas: red.disponibles.map(etiqueta), omitidas: red.caidas, sucursal_coordinadora: etiqueta(SUCURSAL_ID),
     });
   } catch (e) {
     cache.hasta = 0; // ante un fallo, volver a probar la red en la próxima consulta

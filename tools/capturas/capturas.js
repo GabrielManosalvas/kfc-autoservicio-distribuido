@@ -176,6 +176,84 @@ async function evidencias(navegador) {
   ]);
 }
 
+// ------------------------------------------------------------------ Pruebas
+/** Agrega el Combo 2 Presas al carrito y avanza a la pantalla de pago. */
+async function hastaPago(p) {
+  await p.goto(URL_NORTE, { waitUntil: 'networkidle' });
+  await p.click('.btn-rojo-xl[data-consumo="LLEVAR"]');
+  await p.waitForSelector('.tarjeta[data-codigo="C001"]');
+  await p.click('.tarjeta[data-codigo="C001"]');
+  await p.waitForSelector('#modal:not(.oculto)');
+  if (await p.locator('.opcion').count()) await p.locator('.opcion').first().click();
+  await p.click('#m-agregar');
+  await pausa(400);
+  if (await p.locator('#capa-carrito.oculto').count()) await p.click('#abrir-carrito');
+  await p.click('#btn-continuar');
+  await p.waitForSelector('#formas .forma');
+}
+
+async function pruebas(navegador) {
+  console.log('Pruebas de integración (sucursal Norte)');
+  const env = Object.fromEntries(fs.readFileSync(path.join(RAIZ, 'config', 'norte.env'), 'utf8')
+    .split('\n').filter((l) => /^\w+=/.test(l)).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1)]));
+  const sqlNorte = (q) => ejecutar(`sqlcmd -S localhost,1433 -U sa -C -I -W -s '|' -Q "${q}" | grep -v '^[-|]*$' | column -t -s '|'`, { SQLCMDPASSWORD: env.MSSQL_SA_PASSWORD });
+  const api = (cuerpo) => ejecutar(`curl -s -w '\\nHTTP %{http_code}' -X POST ${URL_NORTE}/api/pedidos -H 'Content-Type: application/json' -d '${JSON.stringify(cuerpo)}'`);
+
+  // Prueba 2: pago en efectivo en caja -> pedido y pago PENDIENTE
+  let p = await nuevaPagina(navegador);
+  await hastaPago(p);
+  await p.locator('#formas .forma', { hasText: /efectivo/i }).click();
+  await p.click('#btn-pagar');
+  await p.waitForSelector('#fin-numero:not(:empty)', { timeout: 60000 });
+  await pausa(800);
+  await guardar(p, 'F1_pago_efectivo', { completa: true });
+  const numero = (await p.textContent('#fin-numero')).trim();
+  await p.context().close();
+  await terminal(navegador, 'F1b_pago_efectivo_bd', `Prueba: pago en efectivo · pedido ${numero}`, [
+    [`SELECT ... FROM vw_PedidosResumen WHERE numero_pedido = '${numero}'`, sqlNorte(`SET NOCOUNT ON; SELECT numero_pedido, total, estado AS estado_pedido, forma_pago, estado_pago FROM KFC_SucursalNorte.dbo.vw_PedidosResumen WHERE numero_pedido = '${numero}';`)],
+  ]);
+
+  // Prueba 3: cédula inválida -> rechazada en la pantalla y en el Backend
+  p = await nuevaPagina(navegador);
+  await hastaPago(p);
+  await p.click('[data-fact="DATOS"]');
+  await p.locator('#formas .forma', { hasText: /cr[eé]dito/i }).click(); // con forma de pago elegida, solo la cédula bloquea el pago
+  await p.fill('#cli-id', '1234567890');
+  await p.fill('#cli-nombres', 'Cliente de prueba');
+  await pausa(600);
+  await guardar(p, 'F2_cedula_invalida', { completa: true });
+  await p.context().close();
+  await terminal(navegador, 'F2b_cedula_invalida_api', 'Prueba: cédula inválida enviada directamente al Backend', [
+    ['POST /api/pedidos  (identificación 1234567890)', api({ tipo_consumo: 'LLEVAR', cliente: { identificacion: '1234567890', nombres: 'Cliente de prueba' }, items: [{ tipo: 'COMBO', codigo: 'C001', cantidad: 1 }], pago: { id_forma_pago: 1 } })],
+  ]);
+
+  // Prueba 4: pedido mayor al stock -> error y rollback (stock y pedidos sin cambios)
+  const estado = () => sqlNorte("SET NOCOUNT ON; SELECT (SELECT stock FROM KFC_SucursalNorte.dbo.Producto WHERE codigo = 'P003') AS stock_P003, (SELECT COUNT(*) FROM KFC_SucursalNorte.dbo.Pedido) AS pedidos;");
+  const antes = estado();
+  const intento = api({ tipo_consumo: 'LLEVAR', cliente: null, items: [{ tipo: 'PRODUCTO', codigo: 'P003', cantidad: 20 }], pago: { id_forma_pago: 2, referencia: 'AUT-PRUEBA' } });
+  await terminal(navegador, 'F3_stock_insuficiente', 'Prueba: pedido mayor al stock (20 × Alitas Hot x6) · transacción revertida', [
+    ['Estado antes', antes],
+    ['POST /api/pedidos  (P003 × 20)', intento],
+    ['Estado después (sin cambios: ROLLBACK)', estado()],
+  ]);
+}
+
+/** La máquina Centro (Azure SQL, sin Linked Servers salientes) consulta la red vía el coordinador Norte. */
+async function coordinador(navegador) {
+  console.log('Nodo coordinador (panel de la máquina Centro)');
+  const p = await nuevaPagina(navegador);
+  await p.goto('http://localhost:3002/panel.html', { waitUntil: 'networkidle' });
+  await p.click('[data-tab="consultas"]');
+  await p.waitForSelector('.lista-consultas button');
+  await p.addStyleTag({ content: '#detalle-consulta pre, #detalle-consulta code { max-height: none !important; overflow: visible !important; }' });
+  await p.click('.lista-consultas button[data-id="2"]');
+  await p.click('#btn-ejecutar');
+  await p.waitForSelector('#resultado .resultado-info, #resultado .error-txt', { timeout: 180000 });
+  await pausa(500);
+  await guardar(p, 'G1_coordinador_centro', { elemento: '#detalle-consulta' });
+  await p.context().close();
+}
+
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true });
   const navegador = await chromium.launch();
@@ -183,6 +261,8 @@ async function evidencias(navegador) {
     if (secciones.includes('interfaz')) await interfaz(navegador);
     if (secciones.includes('consultas')) await consultas(navegador);
     if (secciones.includes('evidencias')) await evidencias(navegador);
+    if (secciones.includes('pruebas')) await pruebas(navegador);
+    if (secciones.includes('coordinador')) await coordinador(navegador);
   } finally { await navegador.close(); }
   console.log('Listo:', path.relative(RAIZ, SALIDA));
 })().catch((e) => { console.error(e); process.exit(1); });
