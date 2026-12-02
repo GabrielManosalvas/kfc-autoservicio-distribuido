@@ -123,18 +123,16 @@ const portada = [
   linea('Sistemas Avanzados de Bases de Datos – NRC 36855', { size: 36 }, 480),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 480, line: 276 }, children: [
     tr('Tema: ', { size: 46, bold: true }), tr('Sistema distribuido de máquinas de autoservicio de KFC', { size: 44, bold: true })] }),
-  linea('Integrantes:', { bold: true }, 160),
-  ...['Bustos Rubén', 'Benalcázar Daniel', 'Guano Víctor'].map((n, i, a) => new Paragraph({
-    alignment: AlignmentType.CENTER, spacing: { after: i === a.length - 1 ? 480 : 60 }, children: [tr(n, { size: 32 })] })),
+  linea('Número de Grupo 5:', { bold: true }, 160),
+  ...['Bustos Rubén', 'Benalcazar Daniel', 'Guano Víctor', 'Manosalvas Gabriel'].map((n, i, a) => new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: i === a.length - 1 ? 480 : 60 }, children: [tr(`●  ${n}`, { size: 32 })] })),
   linea('Profesor: Ing. David Ismael Sosa Zúñiga', { bold: true }),
   linea('Fecha: Quito, 1 de diciembre de 2026', { bold: true }, 240),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [tr('Repositorio: https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido', { size: 22, color: '555555' })] }),
 ];
 
 const indice = [
   new Paragraph({ children: [t('Contenido', { bold: true, size: 32, color: ROJO })], pageBreakBefore: true, spacing: { after: 160 } }),
   new TableOfContents('Contenido', { hyperlink: true, headingStyleRange: '1-2' }),
-  p([t('Para actualizar el índice en Word: clic derecho sobre él → ', { italics: true, size: 18, color: '777777' }), t('Actualizar campo', { italics: true, bold: true, size: 18, color: '777777' }), t('.', { italics: true, size: 18, color: '777777' })]),
 ];
 
 // ---------------------------------------------------------------- cuerpo
@@ -364,7 +362,7 @@ consultas.forEach((c) => {
     ...figura(`capturas/D_consulta${String(c.id).padStart(2, '0')}.png`, `Consulta ${c.id}: ${c.titulo}`, 560, 600));
 });
 
-add(h1('11. Integración y pruebas'),
+add(h1('11. Integración'),
   tabla(['#', 'Caso de prueba', 'Resultado esperado', 'Resultado'], [
     ['1', 'Compra de un combo y un adicional con tarjeta como consumidor final (Norte)', 'Pedido PAGADO, pago APROBADO, ticket', 'OK · NOR-000035 (Figura 17)'],
     ['2', 'Compra pagando en efectivo en caja', 'Pedido y pago quedan PENDIENTE', 'OK · NOR-000083'],
@@ -412,21 +410,6 @@ add(h1('13. Referencias'),
   vin('Elmasri, R., y Navathe, S. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson.'),
   vin('OpenJS Foundation. Express. https://expressjs.com'),
   vin('node-mssql. Microsoft SQL Server client for Node.js. https://www.npmjs.com/package/mssql'));
-
-add(h1('Anexo A. Estructura del repositorio'),
-  ...bloqueCodigo(`Proyecto/
-├── backend/            API REST (Node.js + Express + mssql) · .env por sucursal
-├── frontend/           index.html (autoservicio), panel.html (red y consultas), img/productos
-├── database/
-│   ├── sucursal_norte/  01 esquema · 02 datos · 03 logins · 04 linked servers · 05 consultas
-│   ├── sucursal_centro/ (Azure SQL: usuarios contenidos, solo destino)
-│   ├── sucursal_sur/    (AWS RDS)
-│   ├── sucursal_oeste/  (Azure SQL)
-│   └── actualizar_directorio_sucursales.sql
-├── config/             norte.env (no se sube), scripts de red
-├── tools/              generar-sql.js · capturas/ (Playwright) · informe/
-└── docs/               informe, diagramas, capturas y guías`),
-  p([t('Repositorio: '), t('https://github.com/GabrielManosalvas/kfc-autoservicio-distribuido (privado)')]));
 
 // ---------------------------------------------------------------- documento
 const pie = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
